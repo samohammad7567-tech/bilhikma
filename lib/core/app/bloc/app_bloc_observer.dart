@@ -1,7 +1,7 @@
-import 'dart:developer' as developer;
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../utils/app_talker.dart';
 
 class AppBlocObserver extends BlocObserver {
   const AppBlocObserver();
@@ -138,12 +138,15 @@ class AppBlocObserver extends BlocObserver {
   }) {
     if (!kDebugMode) return;
 
-    developer.log(
-      '[$action] $message'
-      '${details == null ? '' : '\n$details'}',
-      name: _logName,
-      error: error,
-      stackTrace: stackTrace,
-    );
+    final String text =
+        '[$_logName][$action] $message'
+        '${details == null ? '' : '\n$details'}';
+
+    if (error != null || stackTrace != null) {
+      AppTalker.error(text, error, stackTrace);
+      return;
+    }
+
+    AppTalker.debug(text);
   }
 }

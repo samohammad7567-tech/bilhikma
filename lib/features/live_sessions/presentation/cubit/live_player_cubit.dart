@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/models/live_session_model.dart';
 import '../../../../core/services/videoplayerservice/video_item.dart';
+import '../../../../core/utils/app_talker.dart';
 import '../../../../core/utils/error_mapper.dart';
 import '../../data/models/live_attendance_model.dart';
 import '../../data/repos/live_sessions_repo.dart';
@@ -62,7 +63,7 @@ class LivePlayerCubit extends Cubit<LivePlayerState> {
 
       _startHeartbeat();
     } on AppException catch (error) {
-      print(error.statusCode);
+      AppTalker.warning('Live join refused with status ${error.statusCode}');
       if (isClosed) return;
       emit(
         state.copyWith(

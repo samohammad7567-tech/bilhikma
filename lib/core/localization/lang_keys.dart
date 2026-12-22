@@ -93,4 +93,5 @@ class LangKeys {
   static const String playbackSpeed = 'playback_speed';
   static const String playbackSpeedNormal = 'playback_speed_normal';
   static const String viewImage = 'view_image';
+  static const String talkerConsole = 'talker_console';
 }

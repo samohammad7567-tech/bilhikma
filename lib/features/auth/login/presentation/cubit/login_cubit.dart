@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/utils/app_regex.dart';
+import '../../../../../core/utils/app_talker.dart';
 import '../../../../../core/utils/error_mapper.dart';
 import '../../../../../core/enums/login_method_enum.dart';
 import '../../data/models/login_request_model.dart';
@@ -88,7 +89,7 @@ class LoginCubit extends Cubit<LoginState> {
     } catch (error, stackTrace) {
       if (isClosed) return;
 
-      debugPrint('LoginCubit: unexpected error: $error\n$stackTrace');
+      AppTalker.handle(error, stackTrace, 'LoginCubit: unexpected error');
       emit(
         state.copyWith(
           status: LoginStatus.failure,

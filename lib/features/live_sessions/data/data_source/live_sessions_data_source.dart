@@ -2,6 +2,7 @@ import '../../../../core/constants/api_endpoints.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_envelope.dart';
 import '../../../../core/network/paginated_result.dart';
+import '../../../../core/utils/app_talker.dart';
 import '../models/live_attendance_model.dart';
 import '../../../../core/models/live_session_model.dart';
 
@@ -16,7 +17,7 @@ class LiveSessionsDataSource {
           ApiEndpoints.liveSessions,
           LiveSessionModel.fromJson,
         );
-    print(page.items.first.youtubeUrl);
+    AppTalker.debug('Live sessions page loaded: ${page.items.length} items');
     return page.items;
   }
 

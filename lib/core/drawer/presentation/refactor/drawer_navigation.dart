@@ -4,6 +4,7 @@ import '../../../di/service_locator.dart';
 import '../../../enums/drawer_destination_enum.dart';
 import '../../../routing/app_routes.dart';
 import '../../../services/device_session_service.dart';
+import '../../../utils/app_talker.dart';
 import '../../../../features/profile/presentation/cubit/profile_cubit.dart';
 import '../widgets/logout_confirm_dialog.dart';
 
@@ -38,6 +39,10 @@ class DrawerNavigation {
       case DrawerDestination.learningPaths:
         getIt<GlobalKey<NavigatorState>>().currentState?.pushNamed(
           AppRoutes.educationalPathways,
+        );
+      case DrawerDestination.talkerConsole:
+        getIt<GlobalKey<NavigatorState>>().currentState?.push(
+          MaterialPageRoute<void>(builder: (_) => AppTalker.console()),
         );
     }
   }

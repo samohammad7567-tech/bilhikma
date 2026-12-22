@@ -1,34 +1,23 @@
-import 'dart:developer' as developer;
+import 'app_talker.dart';
 
 class AppLogger {
   AppLogger._();
 
   static const String _defaultName = 'bilhikma';
 
-  static void info(String message, {String name = _defaultName}) {
-    developer.log(message, name: name);
-  }
+  static void info(String message, {String name = _defaultName}) =>
+      AppTalker.info('[$name] $message');
 
   static void warning(
     String message, {
     String name = _defaultName,
     Object? error,
-  }) {
-    developer.log('WARNING $message', name: name, error: error);
-  }
+  }) => AppTalker.warning('[$name] $message', error);
 
   static void error(
     String message, {
     String name = _defaultName,
     Object? error,
     StackTrace? stackTrace,
-  }) {
-    developer.log(
-      message,
-      name: name,
-      error: error,
-      stackTrace: stackTrace,
-      level: 1000,
-    );
-  }
+  }) => AppTalker.error('[$name] $message', error, stackTrace);
 }

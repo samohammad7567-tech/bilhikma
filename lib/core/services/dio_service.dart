@@ -1,6 +1,6 @@
-import 'package:bilhikma/core/interceptors/api_logging_interceptor.dart';
-
 import '../constants/api_endpoints.dart';
+import '../interceptors/api_logging_interceptor.dart';
+import '../utils/app_talker.dart';
 import '../interceptors/auth_interceptor.dart';
 import '../interceptors/device_interceptor.dart';
 import 'device_service.dart';
@@ -16,7 +16,10 @@ class DioService {
 
   static String _storedToken() {
     final Object? token = CacheUtil.get(key: 'token');
-    print("token $token ");
+    AppTalker.debug(
+      'Cached auth token '
+      '${token is String && token.isNotEmpty ? 'present' : 'missing'}',
+    );
     return token is String ? token : '';
   }
 

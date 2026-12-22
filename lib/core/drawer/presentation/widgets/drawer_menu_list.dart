@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../enums/drawer_destination_enum.dart';
@@ -17,7 +18,7 @@ class DrawerMenuList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         for (final DrawerDestination destination
-            in DrawerDestination.values) ...<Widget>[
+            in DrawerDestination.values.where(_isVisible)) ...<Widget>[
           if (_startsNewGroup(destination))
             Divider(
               height: 24,
@@ -35,6 +36,9 @@ class DrawerMenuList extends StatelessWidget {
       ],
     );
   }
+
+  static bool _isVisible(DrawerDestination destination) =>
+      kDebugMode || destination != DrawerDestination.talkerConsole;
 
   static bool _startsNewGroup(DrawerDestination destination) {
     final int index = destination.index;

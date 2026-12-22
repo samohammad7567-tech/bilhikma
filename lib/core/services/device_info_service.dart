@@ -1,6 +1,8 @@
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 
+import '../utils/app_talker.dart';
+
 class DeviceInfoService {
   DeviceInfoService._();
 
@@ -48,7 +50,10 @@ class DeviceInfoService {
     try {
       await _read(DeviceInfoPlugin());
     } catch (error) {
-      debugPrint('DeviceInfoService failed to read the device info: $error');
+      AppTalker.warning(
+        'DeviceInfoService failed to read the device info: $error',
+        error,
+      );
     }
 
     _initialized = true;

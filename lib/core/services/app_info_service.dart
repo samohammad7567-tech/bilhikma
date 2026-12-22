@@ -1,5 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+
+import '../utils/app_talker.dart';
 
 class AppInfoService {
   AppInfoService._();
@@ -31,7 +32,10 @@ class AppInfoService {
       _version = _orUnknown(info.version);
       _buildNumber = _orUnknown(info.buildNumber);
     } catch (error) {
-      debugPrint('AppInfoService failed to read the package info: $error');
+      AppTalker.warning(
+        'AppInfoService failed to read the package info: $error',
+        error,
+      );
     }
 
     _initialized = true;

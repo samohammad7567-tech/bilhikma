@@ -399,5 +399,6 @@
   "back_to_lesson": "Back to lesson",
   "quiz_mandatory": "Mandatory Quiz",
   "quiz_optional": "Optional Quiz",
-  "quiz_passed": "Quiz Passed"
+  "quiz_passed": "Quiz Passed",
+  "talker_console": "Debug logs"
 }

@@ -7,6 +7,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/routing/lesson_detail_args.dart';
 import '../../../../core/models/live_session_model.dart';
 import '../../../../core/routing/subject_content_args.dart';
+import '../../../../core/utils/app_talker.dart';
 import '../../data/models/resume_lesson_model.dart';
 import '../../../../core/models/subject_model.dart';
 import '../cubit/home_cubit.dart';
@@ -66,7 +67,7 @@ class HomeScreen extends StatelessWidget {
             onLiveSessionTap:
                 onLiveSessionTap ??
                 (LiveSessionModel session) {
-                  print(session.id);
+                  AppTalker.debug('Opening live session ${session.id}');
                   Navigator.of(
                     context,
                   ).pushNamed(AppRoutes.livePlayer, arguments: session);

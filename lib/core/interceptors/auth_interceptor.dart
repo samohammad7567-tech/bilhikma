@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../features/auth/login/data/models/refresh_token_response_model.dart';
 import '../constants/api_endpoints.dart';
@@ -10,6 +9,7 @@ import '../services/device_service.dart';
 import '../services/device_session_service.dart';
 import '../services/session_guard.dart';
 import '../utils/app_logger.dart';
+import '../utils/app_talker.dart';
 import '../utils/cache_util.dart';
 import '../utils/error_mapper.dart';
 
@@ -180,14 +180,11 @@ class AuthInterceptor extends Interceptor {
 
       return newAccessToken;
     } on DioException catch (e) {
-      debugPrint(
-        'Token refresh failed: '
-        '${e.response?.statusCode}',
-      );
+      AppTalker.warning('Token refresh failed: ${e.response?.statusCode}');
 
       return null;
     } catch (e) {
-      debugPrint('Token refresh failed: $e');
+      AppTalker.warning('Token refresh failed: $e', e);
 
       return null;
     }

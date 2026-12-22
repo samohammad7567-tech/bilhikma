@@ -7,6 +7,7 @@ import 'package:screen_protector/screen_protector.dart';
 import '../../features/security/data/models/security_event_model.dart';
 import '../../features/security/data/repos/security_repo.dart';
 import 'device_session_service.dart';
+import '../utils/app_talker.dart';
 import '../utils/cache_util.dart';
 import '../enums/security_event_type_enum.dart';
 
@@ -56,16 +57,15 @@ class ScreenCaptureService {
     if (_isListening) return;
 
     _isListening = true;
-    debugPrint(
-      '🛡️ [ScreenCapture] Starting listener. '
-      'Platform: $defaultTargetPlatform',
+    AppTalker.info(
+      '[ScreenCapture] Starting listener. Platform: $defaultTargetPlatform',
     );
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         _nativeSubscription = _channel.receiveBroadcastStream().listen(
           _onNativeEvent,
           onError: (Object error) =>
-              debugPrint('Screen capture channel failed: $error'),
+              AppTalker.warning('Screen capture channel failed: $error', error),
         );
       case TargetPlatform.iOS:
         ScreenProtector.addListener(_onScreenshot, _onScreenRecord);
@@ -131,7 +131,10 @@ class ScreenCaptureService {
 
       if (!_reports.isClosed) _reports.add(response);
     } catch (error) {
-      debugPrint('Security event report failed (${eventType.key}): $error');
+      AppTalker.warning(
+        'Security event report failed (${eventType.key}): $error',
+        error,
+      );
     }
   }
 

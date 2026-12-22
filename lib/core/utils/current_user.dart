@@ -1,9 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-
 import '../constants/cache_keys.dart';
 import '../models/auth_user_model.dart';
+import 'app_talker.dart';
 import 'cache_util.dart';
 
 class CurrentUser {
@@ -68,7 +67,7 @@ class CurrentUser {
 
       return Map<String, dynamic>.from(decoded);
     } catch (error) {
-      debugPrint('Cached user unreadable: $error');
+      AppTalker.warning('Cached user unreadable: $error', error);
       return null;
     }
   }

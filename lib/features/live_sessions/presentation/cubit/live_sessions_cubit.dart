@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/utils/app_talker.dart';
 import '../../../../core/utils/error_mapper.dart';
 import '../../../../core/models/live_session_model.dart';
 import '../../data/repos/live_sessions_repo.dart';
@@ -42,8 +43,12 @@ class LiveSessionsCubit extends Cubit<LiveSessionsState> {
       emit(
         state.copyWith(status: LiveSessionsStatus.failure, errorKey: error.key),
       );
-    } catch (error) {
-      print("${error.runtimeType}************************");
+    } catch (error, stackTrace) {
+      AppTalker.error(
+        'Live sessions load failed (${error.runtimeType})',
+        error,
+        stackTrace,
+      );
 
       if (isClosed) return;
       emit(

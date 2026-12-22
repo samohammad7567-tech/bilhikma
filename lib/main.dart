@@ -16,7 +16,6 @@ import 'core/services/push_notification_service.dart';
 import 'core/services/screen_capture_policy.dart';
 import 'core/services/screen_capture_service.dart';
 import 'core/utils/cache_util.dart';
-import 'core/widgets/device_preview_scope.dart';
 
 void main() {
   runZonedGuarded(_startApp, AppBootstrap.reportFatal);
@@ -75,14 +74,12 @@ Future<void> _startApp() async {
   // Phase 3: Start UI.
 
   runApp(
-    wrapWithDevicePreview(
-      child: EasyLocalization(
-        supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
-        path: 'assets/translations',
-        startLocale: const Locale('ar'),
-        fallbackLocale: const Locale('ar'),
-        child: const BilhikmaApp(),
-      ),
+    EasyLocalization(
+      supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
+      path: 'assets/translations',
+      startLocale: const Locale('ar'),
+      fallbackLocale: const Locale('ar'),
+      child: const BilhikmaApp(),
     ),
   );
 

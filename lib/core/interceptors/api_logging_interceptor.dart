@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer' as developer;
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+
+import '../utils/app_talker.dart';
 
 class ApiLoggingInterceptor extends Interceptor {
   ApiLoggingInterceptor({
@@ -14,7 +15,6 @@ class ApiLoggingInterceptor extends Interceptor {
   final int maxBodyLength;
   final bool logResponseHeaders;
 
-  static const String _logName = 'API';
   static const String _startTimeKey = '_api_request_start';
 
   static const Set<String> _sensitiveKeys = <String>{
@@ -42,7 +42,7 @@ class ApiLoggingInterceptor extends Interceptor {
   void _log(String message) {
     if (!kDebugMode) return;
 
-    developer.log(message, name: _logName);
+    AppTalker.api(message);
   }
 
   void _safeLog(String Function() builder) {
@@ -51,12 +51,7 @@ class ApiLoggingInterceptor extends Interceptor {
     try {
       _log(builder());
     } catch (error, stackTrace) {
-      // Logging must never break an API request.
-      developer.log(
-        'API logging failed: $error',
-        name: _logName,
-        stackTrace: stackTrace,
-      );
+      AppTalker.error('API logging failed: $error', error, stackTrace);
     }
   }
 
