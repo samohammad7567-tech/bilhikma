@@ -1,7 +1,7 @@
 class ApiEndpoints {
   ApiEndpoints._();
 
-  static const String origin = 'https://bilhikma.tech';
+  static const String origin = 'https://dev.bilhikma.tech';
   static const String baseUrl = '$origin/api';
   static const String storageBaseUrl = '$origin/storage';
 

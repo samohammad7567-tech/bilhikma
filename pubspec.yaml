@@ -1,7 +1,7 @@
 name: bilhikma
 description: "A new Flutter project."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-version: 1.0.0+24
+version: 1.0.0+25
 
 environment:
   sdk: ^3.12.2
@@ -99,3 +99,8 @@ flutter_assets:
   assets_path: assets/
   output_path: lib/core/constants/
   filename: assets.dart
+# flutter_inappwebview 6.1.x (pulled in by youtube_player_flutter 9.1.x) still
+# uses proguard-android.txt, which AGP 9 removed. The 6.2.0-beta.3 line ships
+# the AGP 9-compatible Android implementation.
+dependency_overrides:
+  flutter_inappwebview: 6.2.0-beta.3
