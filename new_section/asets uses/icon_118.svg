@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#216;&#167;&#217;&#138;&#217;&#130;&#217;&#136;&#217;&#134;&#216;&#169; &#216;&#167;&#217;&#132;&#216;&#185;&#217;&#136;&#216;&#175;&#216;&#169;">
+<g id="Ellipse 32" filter="url(#filter0_d_0_112)">
+<circle cx="20" cy="20" r="20" fill="white"/>
+</g>
+<g id="arrow_back_ios_new_34dp_405940_FILL0_wght400_GRAD0_opsz40 3">
+<path id="Vector" d="M23.5417 28.3333L15.2083 20L23.5417 11.6667L24.8125 12.9515L17.764 20L24.8125 27.0485L23.5417 28.3333Z" fill="#405940"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_112" x="0" y="0" width="48" height="48" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="4" dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_112"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_112" result="shape"/>
+</filter>
+</defs>
+</svg>
