@@ -43,6 +43,8 @@ class ApiEndpoints {
   static String contentAssessment(int contentId) =>
       '/user/content/$contentId/assessment';
 
+  static const String assessments = '/user/assessments';
+
   static String assessmentAttempts(int assessmentId) =>
       '/user/assessments/$assessmentId/attempts';
 
@@ -58,8 +60,7 @@ class ApiEndpoints {
   static String assessmentAttemptQuestionStart(
     int attemptId,
     String questionId,
-  ) =>
-      '/user/assessment-attempts/$attemptId/questions/$questionId/start';
+  ) => '/user/assessment-attempts/$attemptId/questions/$questionId/start';
 
   static String assessmentMyAttempts(int assessmentId) =>
       '/user/assessments/$assessmentId/my-attempts';

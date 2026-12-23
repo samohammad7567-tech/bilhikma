@@ -1,8 +1,9 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../enums/drawer_destination_enum.dart';
 import '../../../themes/app_theme.dart';
+import '../../../widgets/app_icon.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
 
 class DrawerMenuItem extends StatelessWidget {
@@ -18,14 +19,29 @@ class DrawerMenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
+    final bool isAssessment = destination == DrawerDestination.assessments;
 
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: (16).w(context), vertical: (14).h(context)),
+        padding: EdgeInsets.symmetric(
+          horizontal: isAssessment ? 15 : (16).w(context),
+          vertical: isAssessment ? 10 : (14).h(context),
+        ),
         child: Row(
           children: <Widget>[
-            Icon(destination.icon, size: (22).r(context), color: colors.secondary),
+            if (destination.asset case final asset?)
+              AppIcon(
+                asset: asset,
+                size: isAssessment ? 24 : (22).r(context),
+                color: colors.secondary,
+              )
+            else
+              Icon(
+                destination.icon,
+                size: (22).r(context),
+                color: colors.secondary,
+              ),
 
             SizedBox(width: (16).w(context)),
 
@@ -35,7 +51,12 @@ class DrawerMenuItem extends StatelessWidget {
                 textAlign: TextAlign.start,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTheme.styles(context).rowTitle,
+                style: isAssessment
+                    ? AppTheme.styles(context).rowTitle.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      )
+                    : AppTheme.styles(context).rowTitle,
               ),
             ),
           ],

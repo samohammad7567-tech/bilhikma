@@ -22,6 +22,8 @@ class AppRoutes {
   static const String archive = 'archive';
   static const String pictures = 'pictures';
   static const String search = 'search';
+  static const String assessments = 'assessments';
+  static const String assessmentDetail = 'assessment-detail';
   static const String settings = 'settings';
   static const String review = 'review';
   static const String rejected = 'rejected';

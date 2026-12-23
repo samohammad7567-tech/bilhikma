@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import '../../features/app_update/presentation/refactor/app_update_flow.dart';
 import '../../features/app_update/presentation/screens/app_update_gate.dart';
 import '../../features/archive/presentation/screens/archive_screen.dart';
+import '../../features/assessments/presentation/refactor/assessment_routes_args.dart';
+import '../../features/assessments/presentation/screens/assessment_detail_screen.dart';
+import '../../features/assessments/presentation/screens/assessments_screen.dart';
 import '../../features/auth/account_approved/presentation/screens/account_approved_screen.dart';
 import '../../features/auth/forget_password/presentation/refactor/set_password_args.dart';
 import '../../features/auth/forget_password/presentation/screens/forget_password_screen.dart';
@@ -171,6 +174,24 @@ class AppRouter {
               LessonDetailArgs.fromLesson(lesson),
             ),
           ),
+        );
+
+      case AppRoutes.assessments:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => AssessmentsScreen(
+            args: args is AssessmentsArgs
+                ? args
+                : const AssessmentsArgs.global(),
+          ),
+        );
+
+      case AppRoutes.assessmentDetail:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => args is AssessmentDetailArgs
+              ? AssessmentDetailScreen(args: args)
+              : const AssessmentsScreen(args: AssessmentsArgs.global()),
         );
 
       case AppRoutes.lessonDetail:

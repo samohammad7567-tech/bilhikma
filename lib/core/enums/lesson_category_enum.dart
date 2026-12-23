@@ -3,7 +3,8 @@ enum LessonCategory {
   live('live'),
   books('books'),
 
-  pictures('pictures');
+  pictures('pictures'),
+  assessments('assessments');
 
   const LessonCategory(this.key);
 

@@ -1,6 +1,11 @@
 class AppAssets {
   AppAssets._();
 
+  static const String assetsAssessmentsIcon = 'assets/assessments_icon.svg';
+  static const String assetsAssessmentsDrawerIcon = 'assets/assessments/assessment_drawer.svg';
+  static const String assetsAssessmentsFilterIcon =
+      'assets/assessments_filter_icon.svg';
+
   static const String assetsAccountAccepted = "assets/account_accepted.svg";
   static const String assetsFontSize = "assets/font_size_icon.png";
   static const String assetsSleeperTimerIcon = "assets/sleeper_timer_icon.svg";

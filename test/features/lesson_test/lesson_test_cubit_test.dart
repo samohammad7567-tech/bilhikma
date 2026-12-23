@@ -58,6 +58,52 @@ void main() {
       expect(cubit.state.messageKey, LangKeys.assessmentUnsupportedMessage);
     });
 
+    test(
+      'assessment entry rejects a different quiz on the same lesson',
+      () async {
+        final repo = _FakeRepo();
+        final cubit = LessonTestCubit(
+          lessonId: 4,
+          initialQuizId: 11,
+          requireMatchingAssessment: true,
+          repo: repo,
+        );
+        addTearDown(cubit.close);
+
+        await _waitFor(() => cubit.state.hasFailed);
+        expect(cubit.state.canStart, isFalse);
+        await cubit.startAttempt();
+        expect(repo.startCalls, 0);
+      },
+    );
+
+    test('assessment result rejects a grade that is still pending', () async {
+      final repo = _FakeRepo(
+        fetchedAttempt: QuizAttemptModel(
+          id: 100,
+          quizId: 10,
+          studentId: 1,
+          attemptNo: 1,
+          submittedAt: DateTime.now(),
+          reviewStatus: 'pending',
+          score: 1,
+        ),
+      );
+      final cubit = LessonTestCubit(
+        lessonId: 4,
+        initialQuizId: 10,
+        initialAttemptId: 100,
+        resultOnly: true,
+        requireMatchingAssessment: true,
+        repo: repo,
+      );
+      addTearDown(cubit.close);
+
+      await _waitFor(() => cubit.state.hasFailed);
+      expect(cubit.state.errorKey, LangKeys.quizResultUnavailable);
+      expect(cubit.state.result, isNull);
+    });
+
     test('starts in server order and preserves ordering order', () async {
       final _FakeRepo repo = _FakeRepo(
         attempt: _attempt(questions: <TestQuestionModel>[_orderingQuestion()]),

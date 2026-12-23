@@ -4,15 +4,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/widgets/app_section_scaffold.dart';
+import '../../data/models/lesson_test_model.dart';
 import '../cubit/lesson_test_cubit.dart';
 import '../refactor/lesson_test_args.dart';
 import '../refactor/lesson_test_body.dart';
 import '../refactor/lesson_test_navigation.dart';
 
 class LessonTestScreen extends StatefulWidget {
-  const LessonTestScreen({required this.args, super.key});
+  const LessonTestScreen({
+    required this.args,
+    this.introTitle,
+    this.introHeader,
+    this.introOverview,
+    super.key,
+  });
 
   final LessonTestArgs args;
+  final String? introTitle;
+  final Widget Function(VoidCallback onBack)? introHeader;
+  final Widget Function(LessonTestModel)? introOverview;
 
   @override
   State<LessonTestScreen> createState() => _LessonTestScreenState();
@@ -21,20 +31,31 @@ class LessonTestScreen extends StatefulWidget {
 class _LessonTestScreenState extends State<LessonTestScreen>
     with WidgetsBindingObserver, LessonTestNavigation {
   @override
+  late final LessonTestCubit lessonTestCubit;
+
+  @override
   void initState() {
     super.initState();
+    lessonTestCubit = LessonTestCubit(
+      lessonId: widget.args.lessonId,
+      resultOnly: widget.args.openResult,
+      initialQuizId: widget.args.quizId,
+      initialAttemptId: widget.args.attemptId,
+      requireMatchingAssessment: widget.args.requireMatchingAssessment,
+    );
     WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(lessonTestCubit.close());
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    final LessonTestCubit cubit = context.read<LessonTestCubit>();
+    final LessonTestCubit cubit = lessonTestCubit;
 
     if (state == AppLifecycleState.resumed) {
       if (cubit.state.isRunning) {
@@ -53,13 +74,8 @@ class _LessonTestScreenState extends State<LessonTestScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<LessonTestCubit>(
-      create: (_) => LessonTestCubit(
-        lessonId: widget.args.lessonId,
-        resultOnly: widget.args.openResult,
-        initialQuizId: widget.args.quizId,
-        initialAttemptId: widget.args.attemptId,
-      ),
+    return BlocProvider<LessonTestCubit>.value(
+      value: lessonTestCubit,
       child: BlocListener<LessonTestCubit, LessonTestState>(
         listenWhen: (LessonTestState previous, LessonTestState current) =>
             (current.didTimeOut && !previous.didTimeOut) ||
@@ -79,8 +95,15 @@ class _LessonTestScreenState extends State<LessonTestScreen>
               child: AppSectionScaffold(
                 title: titleOf(state),
                 onBack: () => handleBack(cubit, state),
+                header: state.isRunning || state.isResult
+                    ? null
+                    : widget.introHeader?.call(() => handleBack(cubit, state)),
                 child: LessonTestBody(
                   onBackToLesson: () => backToLesson(context),
+                  introOverview: widget.introOverview,
+                  resultBackLabel: widget.args.requireMatchingAssessment
+                      ? MaterialLocalizations.of(context).backButtonTooltip
+                      : null,
                 ),
               ),
             );

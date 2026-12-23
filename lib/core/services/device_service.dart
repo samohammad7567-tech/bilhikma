@@ -43,7 +43,7 @@ class DeviceService {
   static String get platform => switch (defaultTargetPlatform) {
     TargetPlatform.iOS => 'ios',
     TargetPlatform.android => 'android',
-    TargetPlatform() => defaultTargetPlatform.name.toLowerCase(),
+    TargetPlatform() => 'android',
   };
   static String get deviceModel => DeviceInfoService.model;
   static String get appVersion => AppInfoService.version;

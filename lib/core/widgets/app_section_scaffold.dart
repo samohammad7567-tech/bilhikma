@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import 'app_content_width.dart';
 import 'app_drawer_menu_button.dart';
@@ -18,6 +18,8 @@ class AppSectionScaffold extends StatelessWidget {
     this.trailing,
     this.drawer,
     this.maxContentWidth,
+    this.bottomNavigationBar,
+    this.header,
   });
 
   final String title;
@@ -34,6 +36,8 @@ class AppSectionScaffold extends StatelessWidget {
   final Widget? drawer;
 
   final double? maxContentWidth;
+  final Widget? bottomNavigationBar;
+  final Widget? header;
 
   @override
   Widget build(BuildContext context) {
@@ -44,32 +48,37 @@ class AppSectionScaffold extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       drawer: drawer,
+      bottomNavigationBar: bottomNavigationBar,
       body: SafeArea(
         bottom: false,
         child: AppContentWidth(
           maxWidth: maxContentWidth,
           child: Column(
             children: <Widget>[
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: (16).w(context), vertical: (12).h(context)),
-                child: Builder(
-                  builder: (BuildContext barContext) => AppTopBar(
-                    title: title,
-                    onBack: showBack
-                        ? onBack ?? () => Navigator.of(barContext).pop()
-                        : null,
-                    leading:
-                        leading ??
-                        _menuButton(
-                          barContext,
-                          hasHostDrawer,
-                          hasOwnDrawer,
-                          host,
-                        ),
-                    trailing: trailing,
+              header ??
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: (16).w(context),
+                      vertical: (12).h(context),
+                    ),
+                    child: Builder(
+                      builder: (BuildContext barContext) => AppTopBar(
+                        title: title,
+                        onBack: showBack
+                            ? onBack ?? () => Navigator.of(barContext).pop()
+                            : null,
+                        leading:
+                            leading ??
+                            _menuButton(
+                              barContext,
+                              hasHostDrawer,
+                              hasOwnDrawer,
+                              host,
+                            ),
+                        trailing: trailing,
+                      ),
+                    ),
                   ),
-                ),
-              ),
 
               Expanded(child: child),
             ],

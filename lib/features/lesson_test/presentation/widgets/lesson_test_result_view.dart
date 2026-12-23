@@ -9,12 +9,14 @@ class LessonTestResultView extends StatelessWidget {
     required this.result,
     required this.showReview,
     required this.onBackToLesson,
+    this.backLabel,
     super.key,
   });
 
   final QuizAttemptModel result;
   final bool showReview;
   final VoidCallback onBackToLesson;
+  final String? backLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,10 @@ class LessonTestResultView extends StatelessWidget {
             showReview: showReview,
           ),
         ),
-        TestResultActionBar(onBackToLesson: onBackToLesson),
+        TestResultActionBar(
+          onBackToLesson: onBackToLesson,
+          backLabel: backLabel,
+        ),
       ],
     );
   }

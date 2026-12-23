@@ -31,6 +31,7 @@ class LessonTestCubit extends Cubit<LessonTestState> {
     this.resultOnly = false,
     this.initialQuizId,
     this.initialAttemptId,
+    this.requireMatchingAssessment = false,
   }) : super(LessonTestState(resultOnly: resultOnly)) {
     if (resultOnly) {
       unawaited(loadResult(quizId: initialQuizId, attemptId: initialAttemptId));
@@ -45,6 +46,7 @@ class LessonTestCubit extends Cubit<LessonTestState> {
   final bool resultOnly;
   final int? initialQuizId;
   final int? initialAttemptId;
+  final bool requireMatchingAssessment;
 
   Timer? _ticker;
   Timer? _cacheTimer;
@@ -122,7 +124,7 @@ class LessonTestCubit extends Cubit<LessonTestState> {
     );
 
     try {
-      final LessonTestModel quiz = await repo.fetchQuiz(lessonId);
+      final LessonTestModel quiz = await _fetchLessonQuiz();
       if (isClosed) return;
       emit(state.copyWith(quiz: quiz));
     } catch (error) {
@@ -157,6 +159,14 @@ class LessonTestCubit extends Cubit<LessonTestState> {
     }
   }
 
+  Future<LessonTestModel> _fetchLessonQuiz() async {
+    final LessonTestModel quiz = await repo.fetchQuiz(lessonId);
+    if (requireMatchingAssessment && quiz.id != initialQuizId) {
+      throw const AppException(LangKeys.quizUnavailable);
+    }
+    return quiz;
+  }
+
   Future<void> loadQuiz() async {
     _stopTicker();
     _resetRemoteState();
@@ -166,7 +176,7 @@ class LessonTestCubit extends Cubit<LessonTestState> {
     emit(const LessonTestState(status: LessonTestStatus.loading));
 
     try {
-      final LessonTestModel quiz = await repo.fetchQuiz(lessonId);
+      final LessonTestModel quiz = await _fetchLessonQuiz();
       if (isClosed) return;
 
       emit(LessonTestState(status: LessonTestStatus.ready, quiz: quiz));
@@ -200,7 +210,7 @@ class LessonTestCubit extends Cubit<LessonTestState> {
     LessonTestModel? quiz;
     AppException? quizFailure;
     try {
-      quiz = await repo.fetchQuiz(lessonId);
+      quiz = await _fetchLessonQuiz();
     } catch (error) {
       quizFailure = QuizErrorMapper.translate(ErrorMapper.toException(error));
       quiz = null;
@@ -213,6 +223,16 @@ class LessonTestCubit extends Cubit<LessonTestState> {
     if (requestedAttemptId != null && requestedAttemptId > 0) {
       target = await _fetchSubmittedAttempt(requestedAttemptId);
       if (isClosed) return;
+    }
+
+    if (requireMatchingAssessment &&
+        (target == null ||
+            target.id != requestedAttemptId ||
+            target.quizId != initialQuizId ||
+            target.score == null ||
+            target.isPendingReview)) {
+      _emitResultFailure(const AppException(LangKeys.quizResultUnavailable));
+      return;
     }
 
     if (target == null) {
@@ -339,6 +359,10 @@ class LessonTestCubit extends Cubit<LessonTestState> {
     try {
       final QuizAttemptModel attempt = await repo.startAttempt(quiz.id);
       if (isClosed) return;
+
+      if (requireMatchingAssessment && attempt.quizId != quiz.id) {
+        throw const AppException(LangKeys.quizUnavailable);
+      }
 
       if (attempt.isSubmitted) {
         _emitResult(attempt);

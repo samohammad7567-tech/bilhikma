@@ -19,6 +19,7 @@ class LessonCategoryChips extends StatelessWidget {
     return SizedBox(
       height: (44).h(context),
       child: ListView.separated(
+        key: const PageStorageKey('lesson_category_chips'),
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: (16).w(context)),
         itemCount: LessonCategory.values.length,

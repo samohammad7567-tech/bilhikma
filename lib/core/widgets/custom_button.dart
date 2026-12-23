@@ -19,7 +19,7 @@ class CustomButton extends StatelessWidget {
     this.loadingHeight,
     this.elevation,
   });
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final String text;
   final double width;
   final double height;

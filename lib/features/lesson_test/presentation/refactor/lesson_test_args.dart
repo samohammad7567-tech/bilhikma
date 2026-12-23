@@ -9,6 +9,7 @@ class LessonTestArgs {
     this.contentType = ContentType.video,
     this.openLessonOnBack = false,
     this.popOnResultBack = false,
+    this.requireMatchingAssessment = false,
     this.categorySubjectId = 0,
   });
 
@@ -19,6 +20,7 @@ class LessonTestArgs {
   final ContentType contentType;
   final bool openLessonOnBack;
   final bool popOnResultBack;
+  final bool requireMatchingAssessment;
   final int categorySubjectId;
 
   factory LessonTestArgs.fromRoute(Object? arguments) {

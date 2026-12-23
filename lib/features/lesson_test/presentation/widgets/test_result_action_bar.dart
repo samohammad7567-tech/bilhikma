@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/lang_keys.dart';
@@ -6,9 +6,14 @@ import '../../../../core/widgets/custom_outline_button.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
 
 class TestResultActionBar extends StatelessWidget {
-  const TestResultActionBar({required this.onBackToLesson, super.key});
+  const TestResultActionBar({
+    required this.onBackToLesson,
+    this.backLabel,
+    super.key,
+  });
 
   final VoidCallback onBackToLesson;
+  final String? backLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +26,15 @@ class TestResultActionBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: EdgeInsets.fromLTRB((16).w(context), (12).h(context), (16).w(context), (12).h(context)),
+          padding: EdgeInsets.fromLTRB(
+            (16).w(context),
+            (12).h(context),
+            (16).w(context),
+            (12).h(context),
+          ),
           child: CustomOutlineButton(
             onPressed: onBackToLesson,
-            text: LangKeys.backToLesson.tr(),
+            text: backLabel ?? LangKeys.backToLesson.tr(),
             width: double.infinity,
             height: (46).h(context),
             threeRadius: 8,

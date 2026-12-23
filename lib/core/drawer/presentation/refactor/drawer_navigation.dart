@@ -23,6 +23,11 @@ class DrawerNavigation {
           AppRoutes.pictures,
         );
 
+      case DrawerDestination.assessments:
+        getIt<GlobalKey<NavigatorState>>().currentState?.pushNamed(
+          AppRoutes.assessments,
+        );
+
       case DrawerDestination.search:
         getIt<GlobalKey<NavigatorState>>().currentState?.pushNamed(
           AppRoutes.search,

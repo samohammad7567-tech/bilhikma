@@ -45,6 +45,7 @@ dependencies:
   url_launcher: ^6.3.1
   flutter_widget_from_html_core: ^0.17.4
   talker_flutter: ^5.2.0
+  marionette_flutter: ^1.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -77,6 +78,7 @@ flutter:
 
   assets:
     - assets/
+    - assets/assessments/
     - assets/translations/
   fonts:
     - family: Cairo

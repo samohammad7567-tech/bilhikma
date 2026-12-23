@@ -1,8 +1,9 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/themes/app_theme.dart';
+import '../../../../core/themes/app_colors.dart';
 import '../../../../core/widgets/app_circle_avatar.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../data/models/lesson_test_model.dart';
@@ -19,12 +20,14 @@ class LessonTestIntroBody extends StatelessWidget {
     required this.cubit,
     required this.state,
     required this.onStart,
+    this.overview,
     super.key,
   });
 
   final LessonTestCubit cubit;
   final LessonTestState state;
   final VoidCallback onStart;
+  final Widget? overview;
 
   @override
   Widget build(BuildContext context) {
@@ -37,26 +40,30 @@ class LessonTestIntroBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        SizedBox(height: (40).h(context)),
-        AppCircleAvatar(size: (70).r(context)),
-        SizedBox(height: (20).h(context)),
-        TestHtmlText(
-          quiz.title,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          style: AppTheme.styles(context).sectionTitle,
-        ),
-        SizedBox(height: (18).h(context)),
-        TestIntroCard(rows: testIntroRows(quiz)),
-
-        if (quiz.instructions != null &&
-            quiz.instructions!.trim().isNotEmpty) ...[
-          SizedBox(height: (16).h(context)),
-          TestIntroNote(
-            icon: Icons.info_outline,
-            text:
-                '${LangKeys.quizInstructions.tr()}: ${quiz.instructions!.trim()}',
+        if (overview case final widget?)
+          widget
+        else ...[
+          SizedBox(height: (40).h(context)),
+          AppCircleAvatar(size: (70).r(context)),
+          SizedBox(height: (20).h(context)),
+          TestHtmlText(
+            quiz.title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: AppTheme.styles(context).sectionTitle,
           ),
+          SizedBox(height: (18).h(context)),
+          TestIntroCard(rows: testIntroRows(quiz)),
+
+          if (quiz.instructions != null &&
+              quiz.instructions!.trim().isNotEmpty) ...[
+            SizedBox(height: (16).h(context)),
+            TestIntroNote(
+              icon: Icons.info_outline,
+              text:
+                  '${LangKeys.quizInstructions.tr()}: ${quiz.instructions!.trim()}',
+            ),
+          ],
         ],
 
         if (resuming) ...[
@@ -105,21 +112,26 @@ class LessonTestIntroBody extends StatelessWidget {
           ),
         ],
 
-        SizedBox(height: (30).h(context)),
+        SizedBox(height: overview == null ? (30).h(context) : 13),
         CustomButton(
           onPressed: state.canStart
               ? () => _confirmStart(context, resuming: resuming)
-              : () {},
+              : null,
           text: resuming
               ? LangKeys.quizContinueTest.tr()
-              : LangKeys.startTest.tr(),
+              : (overview == null
+                        ? LangKeys.startTest
+                        : LangKeys.assessmentStart)
+                    .tr(),
           width: double.infinity,
-          height: (48).h(context),
-          threeRadius: 8,
-          lastRadius: 8,
+          height: overview == null ? (48).h(context) : 44,
+          threeRadius: overview == null ? 8 : 12,
+          lastRadius: overview == null ? 8 : 12,
           isLoading: state.isStarting,
           backgroundColor: state.canStart
-              ? colors.secondary
+              ? (overview != null && colors.brightness == Brightness.light
+                    ? AppColors.green
+                    : colors.secondary)
               : colors.surfaceContainerHighest,
           textColor: state.canStart ? colors.onSecondary : colors.outline,
           elevation: (0).r(context),

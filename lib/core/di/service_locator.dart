@@ -8,6 +8,9 @@ import '../../features/app_update/presentation/cubit/app_update_cubit.dart';
 import '../../features/archive/data/data_source/archive_data_source.dart';
 import '../../features/archive/data/repos/archive_repo.dart';
 import '../../features/archive/presentation/cubit/archive_cubit.dart';
+import '../../features/assessments/data/data_source/assessments_data_source.dart';
+import '../../features/assessments/data/repos/assessments_repo.dart';
+import '../../features/assessments/presentation/cubit/assessments_cubit.dart';
 import '../../features/auth/forget_password/data/data_source/forget_password_data_source.dart';
 import '../../features/auth/forget_password/data/repos/forget_password_repo.dart';
 import '../../features/auth/forget_password/presentation/cubit/forget_password_cubit.dart';
@@ -91,6 +94,7 @@ Future<void> setupServiceLocator() async {
   await _initNotifications();
   await _initProfile();
   await _initSearch();
+  _initAssessments();
   await _initArchive();
   await _initGallery();
   await _initEducationalPathways();
@@ -214,6 +218,16 @@ Future<void> _initNotifications() async {
     ..registerLazySingleton(() => NotificationsCubit(repo: getIt()))
     ..registerLazySingleton(() => NotificationsRepo(dataSource: getIt()))
     ..registerLazySingleton(NotificationsDataSource.new);
+}
+
+void _initAssessments() {
+  getIt
+    ..registerLazySingleton(AssessmentsDataSource.new)
+    ..registerLazySingleton(() => AssessmentsRepo(dataSource: getIt()))
+    ..registerFactoryParam<AssessmentsCubit, int?, void>(
+      (categorySubjectId, _) =>
+          AssessmentsCubit(repo: getIt(), categorySubjectId: categorySubjectId),
+    );
 }
 
 Future<void> _initSearch() async {

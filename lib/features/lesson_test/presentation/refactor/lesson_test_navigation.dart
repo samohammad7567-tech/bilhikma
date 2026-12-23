@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/routing/app_routes.dart';
@@ -14,6 +13,8 @@ import '../screens/lesson_test_screen.dart';
 import 'lesson_test_args.dart';
 
 mixin LessonTestNavigation on State<LessonTestScreen> {
+  LessonTestCubit get lessonTestCubit;
+
   bool _timeUpHandled = false;
   bool _leaveRequested = false;
   bool _leavingResult = false;
@@ -24,7 +25,7 @@ mixin LessonTestNavigation on State<LessonTestScreen> {
     if (state.isRunning || (state.hasFailed && state.attempt != null)) {
       return LangKeys.lessonTest.tr();
     }
-    return LangKeys.testStart.tr();
+    return widget.introTitle ?? LangKeys.testStart.tr();
   }
 
   void backToLesson(BuildContext context) {
@@ -80,9 +81,7 @@ mixin LessonTestNavigation on State<LessonTestScreen> {
 
     int categorySubjectId = widget.args.categorySubjectId;
     if (categorySubjectId <= 0 && widget.args.lessonId > 0) {
-      categorySubjectId = await context
-          .read<LessonTestCubit>()
-          .resolveCategorySubjectId();
+      categorySubjectId = await lessonTestCubit.resolveCategorySubjectId();
     }
 
     if (!mounted) return;

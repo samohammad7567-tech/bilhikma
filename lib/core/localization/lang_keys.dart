@@ -1,6 +1,61 @@
 class LangKeys {
   LangKeys._();
 
+  static const String assessments = 'assessments';
+  static const String assessmentDrawerGroup = 'assessment_drawer_group';
+  static const String retry = 'retry';
+  static const String assessmentDetails = 'assessment_details';
+  static const String assessmentStart = 'assessment_start';
+  static const String assessmentSearch = 'assessment_search';
+  static const String assessmentClearSearch = 'assessment_clear_search';
+  static const String assessmentFilters = 'assessment_filters';
+  static const String assessmentFilterType = 'assessment_filter_type';
+  static const String assessmentFilterSubject = 'assessment_filter_subject';
+  static const String assessmentFilterLesson = 'assessment_filter_lesson';
+  static const String assessmentChooseSubject = 'assessment_choose_subject';
+  static const String assessmentChooseSubjectFirst =
+      'assessment_choose_subject_first';
+  static const String assessmentChooseLesson = 'assessment_choose_lesson';
+  static const String assessmentFilterQuizzes = 'assessment_filter_quizzes';
+  static const String assessmentFilterMidterms = 'assessment_filter_midterms';
+  static const String assessmentFilterExams = 'assessment_filter_exams';
+  static const String assessmentFilterPractice = 'assessment_filter_practice';
+  static const String assessmentInstructions = 'assessment_instructions';
+  static const String assessmentDuration = 'assessment_duration';
+  static const String assessmentUnlockRequirement =
+      'assessment_unlock_requirement';
+  static const String assessmentResultDisplay = 'assessment_result_display';
+  static const String assessmentYes = 'assessment_yes';
+  static const String assessmentFilterAny = 'assessment_filter_any';
+  static const String assessmentFilterReset = 'assessment_filter_reset';
+  static const String assessmentFilterApply = 'assessment_filter_apply';
+  static const String assessmentEmpty = 'assessment_empty';
+  static const String assessmentLoadMore = 'assessment_load_more';
+  static const String assessmentLessonQuiz = 'assessment_lesson_quiz';
+  static const String assessmentPractice = 'assessment_practice';
+  static const String assessmentMidterm = 'assessment_midterm';
+  static const String assessmentFinalExam = 'assessment_final_exam';
+  static const String assessmentUnknownType = 'assessment_unknown_type';
+  static const String assessmentPublished = 'assessment_published';
+  static const String assessmentInProgress = 'assessment_in_progress';
+  static const String assessmentPendingReview = 'assessment_pending_review';
+  static const String assessmentCorrected = 'assessment_corrected';
+  static const String assessmentUpcoming = 'assessment_upcoming';
+  static const String assessmentOpen = 'assessment_open';
+  static const String assessmentLocked = 'assessment_locked';
+  static const String assessmentUnknownStatus = 'assessment_unknown_status';
+  static const String assessmentPoints = 'assessment_points';
+  static const String assessmentScoreOutOf = 'assessment_score_out_of';
+  static const String assessmentPassed = 'assessment_passed';
+  static const String assessmentFailed = 'assessment_failed';
+  static const String assessmentSchedule = 'assessment_schedule';
+  static const String assessmentOpensAt = 'assessment_opens_at';
+  static const String assessmentClosesAt = 'assessment_closes_at';
+  static const String assessmentEffect = 'assessment_effect';
+  static const String assessmentUnavailable = 'assessment_unavailable';
+  static const String assessmentLockedMessage = 'assessment_locked_message';
+  static const String assessmentResultPending = 'assessment_result_pending';
+
   static const String liveNow = 'live_now';
   static const String quizNotFound = 'quiz_not_found';
   static const String quizUnavailable = 'quiz_unavailable';

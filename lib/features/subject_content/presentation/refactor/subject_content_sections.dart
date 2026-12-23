@@ -62,5 +62,6 @@ class SubjectContentSection extends StatelessWidget {
       albums: state.albums,
       onAlbumTap: onAlbumTap,
     ),
+    LessonCategory.assessments => const SizedBox.shrink(),
   };
 }

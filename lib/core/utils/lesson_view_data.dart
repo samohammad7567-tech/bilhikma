@@ -5,6 +5,7 @@ import '../enums/content_type_enum.dart';
 import '../enums/lesson_category_enum.dart';
 import '../enums/lesson_status_enum.dart';
 import '../enums/media_source_enum.dart';
+import '../localization/lang_keys.dart';
 
 extension LessonCategoryView on LessonCategory {
   String get label => switch (this) {
@@ -12,6 +13,7 @@ extension LessonCategoryView on LessonCategory {
     LessonCategory.live => 'live_broadcast',
     LessonCategory.books => 'books',
     LessonCategory.pictures => 'pictures',
+    LessonCategory.assessments => LangKeys.assessments,
   };
 
   String get icon => switch (this) {
@@ -19,6 +21,7 @@ extension LessonCategoryView on LessonCategory {
     LessonCategory.live => AppAssets.assetsLive,
     LessonCategory.books => AppAssets.assetsSubjectsIcon,
     LessonCategory.pictures => AppAssets.assetsArticles,
+    LessonCategory.assessments => AppAssets.assetsAssessmentsIcon,
   };
 }
 

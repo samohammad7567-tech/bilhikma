@@ -1,9 +1,10 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/utils/screen_scale.dart';
 import '../../../../core/widgets/app_empty_view.dart';
 import '../../../../core/widgets/app_error_view.dart';
+import '../../data/models/lesson_test_model.dart';
 import '../../data/models/quiz_attempt_model.dart';
 import '../cubit/lesson_test_cubit.dart';
 import '../widgets/assessment_unsupported_view.dart';
@@ -13,9 +14,16 @@ import 'lesson_test_intro_body.dart';
 import 'lesson_test_question_body.dart';
 
 class LessonTestBody extends StatelessWidget {
-  const LessonTestBody({required this.onBackToLesson, super.key});
+  const LessonTestBody({
+    required this.onBackToLesson,
+    this.introOverview,
+    this.resultBackLabel,
+    super.key,
+  });
 
   final VoidCallback onBackToLesson;
+  final Widget Function(LessonTestModel)? introOverview;
+  final String? resultBackLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +48,14 @@ class LessonTestBody extends StatelessWidget {
         return Padding(
           padding: state.isResult
               ? EdgeInsets.zero
-              : EdgeInsets.fromLTRB((16).w(context), (4).h(context), (16).w(context), (16).h(context)),
+              : introOverview != null && !state.isRunning
+              ? const EdgeInsets.fromLTRB(24, 0, 24, 16)
+              : EdgeInsets.fromLTRB(
+                  (16).w(context),
+                  (4).h(context),
+                  (16).w(context),
+                  (16).h(context),
+                ),
           child: _body(cubit, viewState),
         );
       },
@@ -72,6 +87,7 @@ class LessonTestBody extends StatelessWidget {
             cubit: cubit,
             state: state,
             onStart: cubit.startAttempt,
+            overview: introOverview?.call(state.quiz!),
           ),
         );
 
@@ -95,8 +111,11 @@ class LessonTestBody extends StatelessWidget {
         return LessonTestResultView(
           result: result,
           showReview:
-              (state.quiz?.showCorrectAnswers ?? false) || result.hasSolutions,
+              !result.isPendingReview &&
+              ((state.quiz?.showCorrectAnswers ?? false) ||
+                  result.hasSolutions),
           onBackToLesson: onBackToLesson,
+          backLabel: resultBackLabel,
         );
     }
   }
