@@ -124,6 +124,7 @@ class LangKeys {
   static const String quizMandatory = 'quiz_mandatory';
   static const String quizOptional = 'quiz_optional';
   static const String quizPassed = 'quiz_passed';
+  static const String quizBadgePassed = 'quiz_badge_passed';
   static const String questionsCount = 'questions_count';
   static const String questionsValue = 'questions_value';
   static const String testDuration = 'test_duration';

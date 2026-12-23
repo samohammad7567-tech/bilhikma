@@ -399,7 +399,7 @@
   "back_to_lesson": "العودة إلى الدرس",
   "quiz_mandatory": "اختبار إلزامي",
   "quiz_optional": "اختبار اختياري",
-  "quiz_passed": "تم اجتياز الاختبار",
+  "quiz_badge_passed": "تم اجتياز الاختبار",
   "talker_console": "سجلات التصحيح",
   "assessments": "تقييمات",
   "assessment_drawer_group": "التقييم",

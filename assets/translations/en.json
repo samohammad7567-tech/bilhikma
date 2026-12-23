@@ -399,7 +399,7 @@
   "back_to_lesson": "Back to lesson",
   "quiz_mandatory": "Mandatory Quiz",
   "quiz_optional": "Optional Quiz",
-  "quiz_passed": "Quiz Passed",
+  "quiz_badge_passed": "Quiz Passed",
   "talker_console": "Debug logs",
   "assessments": "Assessments",
   "assessment_drawer_group": "Evaluation",

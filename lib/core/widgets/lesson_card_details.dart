@@ -1,8 +1,9 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/lesson_detail/data/models/quiz_summary_model.dart';
 import '../../features/lessons/presentation/refactor/lesson_formats.dart';
+import '../localization/lang_keys.dart';
 import '../models/lesson_model.dart';
 import '../themes/app_theme.dart';
 import 'app_progress_bar.dart';
@@ -69,7 +70,8 @@ class LessonCardDetails extends StatelessWidget {
                 ),
               ),
 
-            if (publishedAt != null && hasDuration) SizedBox(width: (14).w(context)),
+            if (publishedAt != null && hasDuration)
+              SizedBox(width: (14).w(context)),
 
             if (hasDuration)
               Flexible(
@@ -111,9 +113,11 @@ class _QuizBadge extends StatelessWidget {
     final bool passed = quiz.hasPassed;
     final bool isBlocking = quiz.isBlocking;
 
-    final String label = passed
-        ? 'quiz_passed'.tr()
-        : (isBlocking ? 'quiz_mandatory'.tr() : 'quiz_optional'.tr());
+    final String label =
+        (passed
+                ? LangKeys.quizBadgePassed
+                : (isBlocking ? LangKeys.quizMandatory : LangKeys.quizOptional))
+            .tr();
 
     final Color background = passed
         ? colors.tertiary.withValues(alpha: 0.12)
@@ -125,10 +129,15 @@ class _QuizBadge extends StatelessWidget {
         ? colors.tertiary
         : (isBlocking ? colors.error : colors.primary);
 
-    final IconData icon = passed ? Icons.check_circle_outline : Icons.quiz_outlined;
+    final IconData icon = passed
+        ? Icons.check_circle_outline
+        : Icons.quiz_outlined;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: (8).w(context), vertical: (3).h(context)),
+      padding: EdgeInsets.symmetric(
+        horizontal: (8).w(context),
+        vertical: (3).h(context),
+      ),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular((999).r(context)),
@@ -145,7 +154,8 @@ class _QuizBadge extends StatelessWidget {
             style: styles.badgeLabel.copyWith(
               color: foreground,
               fontSize: (9).sp(context),
-              height: 1.2.h(context),
+              // Line-height multiplier: must not be screen-scaled.
+              height: 1.2,
             ),
           ),
         ],
