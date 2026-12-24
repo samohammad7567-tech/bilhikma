@@ -32,12 +32,7 @@ class LoginIdentityField extends StatelessWidget {
         controller: emailController,
         hintText: 'email'.tr(),
         textDirection: TextDirection.ltr,
-        suffixIcon: AppIcon(
-          size: (20).r(context),
-          padding: EdgeInsetsGeometry.all(12),
-          asset: AppAssets.assetsEmailIcon,
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
-        ),
+        suffixIcon: const LoginFieldIcon(asset: AppAssets.assetsFieldEmail),
         keyboardType: TextInputType.emailAddress,
         validator: _validateEmail,
       );
@@ -47,13 +42,7 @@ class LoginIdentityField extends StatelessWidget {
       key: const ValueKey<LoginMethod>(LoginMethod.phone),
       controller: phoneController,
       fillColour: colors.tertiary.withValues(alpha: 0.4),
-      suffixIcon: AppIcon(
-        size: (20).r(context),
-        padding: EdgeInsetsGeometry.all(12),
-        asset: AppAssets.assetsPhoneIconFilled,
-
-        color: Theme.of(context).colorScheme.onSurface,
-      ),
+      suffixIcon: const LoginFieldIcon(asset: AppAssets.assetsFieldPhone),
     );
   }
 
@@ -64,5 +53,22 @@ class LoginIdentityField extends StatelessWidget {
       return 'valid_email_required'.tr();
     }
     return null;
+  }
+}
+
+/// Shared look for every login input icon: same artwork style, size and colour.
+class LoginFieldIcon extends StatelessWidget {
+  const LoginFieldIcon({required this.asset, super.key});
+
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppIcon(
+      asset: asset,
+      size: (20).r(context),
+      padding: EdgeInsets.all((12).r(context)),
+      color: Theme.of(context).colorScheme.secondary,
+    );
   }
 }

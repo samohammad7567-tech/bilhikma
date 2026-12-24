@@ -92,7 +92,7 @@ class LessonDetailModel {
         isLocked: Json.asBool(data['is_locked']),
         checkpoints: Json.asIntList(data['checkpoints']),
         isProtectedMedia: Json.asBool(data['is_protected_media']),
-        articleBody: Json.asOptionalString(data['article_body']),
+        articleBody: Json.asOptionalLocalizedString(data['article_body']),
         attachments: Json.asList<LessonAttachmentModel>(
           data['attachments'],
           LessonAttachmentModel.fromJson,

@@ -40,7 +40,7 @@ class ResetPasswordField extends StatelessWidget {
         return null;
       },
       prefixIcon: FieldIconBox(
-        asset: AppAssets.assetsLockIcon,
+        asset: AppAssets.assetsFieldLock,
         onTap: onToggle,
       ),
     );

@@ -25,7 +25,7 @@ class ResetIdentityField extends StatelessWidget {
       borderRadius: 12,
       hintText: 'email'.tr(),
       textDirection: TextDirection.ltr,
-      suffixIcon: const FieldIconBox(asset: AppAssets.assetsEmailIcon),
+      suffixIcon: const FieldIconBox(asset: AppAssets.assetsFieldEmail),
       keyboardType: TextInputType.emailAddress,
       validator: _validateEmail,
     );

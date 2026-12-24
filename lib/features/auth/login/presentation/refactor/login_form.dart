@@ -1,5 +1,4 @@
 ﻿import 'package:bilhikma/core/constants/app_assets.dart';
-import 'package:bilhikma/core/widgets/app_icon.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,15 +45,9 @@ class LoginForm extends StatelessWidget {
                 textDirection: TextDirection.ltr,
 
                 suffixIcon: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: cubit.togglePasswordVisibility,
-                  child: Padding(
-                    padding: EdgeInsets.all((12).r(context)),
-                    child: AppIcon(
-                      size: (20).r(context),
-                      asset: AppAssets.assetsLockIcon,
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
-                  ),
+                  child: const LoginFieldIcon(asset: AppAssets.assetsFieldLock),
                 ),
 
                 validator: (value) {

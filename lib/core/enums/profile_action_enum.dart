@@ -9,7 +9,7 @@ enum ProfileAction {
   final String label;
   String get imagePath => switch (this) {
     ProfileAction.editInformation => AppAssets.assetsProfileIcon,
-    ProfileAction.changePassword => AppAssets.assetsLockIcon,
+    ProfileAction.changePassword => AppAssets.assetsProfileLock,
     ProfileAction.downloadsLog => AppAssets.assetsDownloadIcon,
   };
 }

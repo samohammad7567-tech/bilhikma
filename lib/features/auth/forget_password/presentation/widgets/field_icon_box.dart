@@ -15,7 +15,7 @@ class FieldIconBox extends StatelessWidget {
 
     final Widget box = AppIcon(
       asset: asset,
-      size: (17).r(context),
+      size: (20).r(context),
       color: colors.secondary,
       padding: EdgeInsets.all((12).r(context)),
     );

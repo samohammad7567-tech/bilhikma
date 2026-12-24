@@ -45,6 +45,16 @@ class AppAssets {
 
   static const String assetsEmailIcon = "assets/email_icon.png";
 
+  // Unified outline icons for input fields / action rows (same stroke weight).
+  static const String assetsFieldEmail = "assets/field_email.svg";
+
+  static const String assetsFieldLock = "assets/field_lock.svg";
+
+  static const String assetsFieldPhone = "assets/field_phone.svg";
+
+  // Same frame/size as lock_icon.png, but with a stroke matching the other profile icons.
+  static const String assetsProfileLock = "assets/profile_lock.svg";
+
   static const String assetsFullMask = "assets/full_mask.png";
 
   static const String assetsHome = "assets/home.svg";

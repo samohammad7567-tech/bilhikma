@@ -21,13 +21,30 @@ class LessonTextSection extends StatelessWidget {
     r'&(?:[a-zA-Z][a-zA-Z0-9]*|#\d+|#x[0-9a-fA-F]+);',
   );
 
+  /// Entity-escaped tags such as `&lt;p&gt;` (HTML encoded once more by the
+  /// dashboard/API). Rendered as-is they would show up as literal `<p>`.
+  static final RegExp _escapedTag = RegExp(r'&lt;/?[a-zA-Z][^&]*?&gt;');
+
   static bool hasMarkup(String value) =>
       _tag.hasMatch(value) || _entity.hasMatch(value);
+
+  /// Unwraps a body whose tags were entity-escaped so it renders as HTML.
+  static String normalize(String value) {
+    final String trimmed = value.trim();
+    if (!_escapedTag.hasMatch(trimmed)) return trimmed;
+    return trimmed
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#39;', "'")
+        .replaceAll('&amp;', '&')
+        .trim();
+  }
 
   @override
   Widget build(BuildContext context) {
     final TextStyle style = AppTheme.styles(context).cardBlurb;
-    final String value = body.trim();
+    final String value = normalize(body);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
