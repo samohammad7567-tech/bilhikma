@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/lang_keys.dart';
@@ -55,7 +55,10 @@ class TestReviewAnswerTile extends StatelessWidget {
   }
 
   Widget _images(
-      BuildContext context, List<String> images, ColorScheme colors) {
+    BuildContext context,
+    List<String> images,
+    ColorScheme colors,
+  ) {
     return Wrap(
       spacing: 6,
       runSpacing: 4,

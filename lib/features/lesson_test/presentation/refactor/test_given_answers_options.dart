@@ -25,7 +25,9 @@ List<QuizReviewAnswer> _optionItems(
         raw['text'] ?? raw['label'] ?? raw['option_text'] ?? raw['answer'],
       );
       image = MediaUrl.resolve(
-        _stringOf(raw['image_path'] ?? raw['image'] ?? raw['option_image_path']),
+        _stringOf(
+          raw['image_path'] ?? raw['image'] ?? raw['option_image_path'],
+        ),
       );
       feedback = _stringOf(
         raw['feedback'] ?? raw['option_feedback'] ?? raw['comment'],

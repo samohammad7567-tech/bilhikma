@@ -146,4 +146,3 @@ class _AnimatedRailIconState extends State<_AnimatedRailIcon> {
     );
   }
 }
- 

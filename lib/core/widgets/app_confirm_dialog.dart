@@ -1,11 +1,11 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../constants/app_assets.dart';
 import '../themes/app_theme.dart';
+import '../utils/screen_scale.dart';
 import 'app_dialog_actions.dart';
 import 'app_dialog_glyph.dart';
-import 'package:bilhikma/core/utils/screen_scale.dart';
 
 class AppConfirmDialog extends StatelessWidget {
   const AppConfirmDialog({
@@ -16,6 +16,7 @@ class AppConfirmDialog extends StatelessWidget {
     this.cancelKey = 'cancel',
     this.iconPath = AppAssets.assetsDeleteIcon,
     this.messageArgs,
+    this.messageMaxLines = 4,
   });
 
   final String titleKey;
@@ -25,6 +26,7 @@ class AppConfirmDialog extends StatelessWidget {
   final String iconPath;
 
   final Map<String, String>? messageArgs;
+  final int? messageMaxLines;
 
   static Future<bool> show(
     BuildContext context, {
@@ -34,6 +36,7 @@ class AppConfirmDialog extends StatelessWidget {
     String cancelKey = 'cancel',
     String iconPath = AppAssets.assetsDeleteIcon,
     Map<String, String>? messageArgs,
+    int? messageMaxLines = 4,
   }) async {
     final bool? isConfirmed = await showDialog<bool>(
       context: context,
@@ -44,6 +47,7 @@ class AppConfirmDialog extends StatelessWidget {
         cancelKey: cancelKey,
         iconPath: iconPath,
         messageArgs: messageArgs,
+        messageMaxLines: messageMaxLines,
       ),
     );
 
@@ -58,39 +62,30 @@ class AppConfirmDialog extends StatelessWidget {
       backgroundColor: colors.surface,
       elevation: (0).r(context),
       insetPadding: EdgeInsets.symmetric(horizontal: (28).w(context)),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular((20).r(context))),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: (18).w(context), vertical: (20).h(context)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular((20).r(context)),
+      ),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(
+          horizontal: (18).w(context),
+          vertical: (20).h(context),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Row(
-              children: <Widget>[
-                AppDialogGlyph(imagePath: iconPath),
-
-                SizedBox(width: (12).w(context)),
-
-                Expanded(
-                  child: Text(
-                    titleKey.tr(),
-                    textAlign: TextAlign.start,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.styles(context).sectionTitle,
-                  ),
-                ),
-              ],
-            ),
+            _title(context),
 
             SizedBox(height: (16).h(context)),
 
             Text(
               messageKey.tr(namedArgs: messageArgs),
               textAlign: TextAlign.center,
-              maxLines: 4,
-              overflow: TextOverflow.ellipsis,
-              style: AppTheme.styles(context).bodySmall.copyWith(height: 1.7.h(context)),
+              maxLines: messageMaxLines,
+              overflow: messageMaxLines == null ? null : TextOverflow.ellipsis,
+              style: AppTheme.styles(
+                context,
+              ).bodySmall.copyWith(height: 1.7.h(context)),
             ),
 
             SizedBox(height: (22).h(context)),
@@ -106,4 +101,20 @@ class AppConfirmDialog extends StatelessWidget {
       ),
     );
   }
+
+  Widget _title(BuildContext context) => Row(
+    children: <Widget>[
+      AppDialogGlyph(imagePath: iconPath),
+      SizedBox(width: (12).w(context)),
+      Expanded(
+        child: Text(
+          titleKey.tr(),
+          textAlign: TextAlign.start,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppTheme.styles(context).sectionTitle,
+        ),
+      ),
+    ],
+  );
 }

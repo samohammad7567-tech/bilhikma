@@ -18,9 +18,7 @@ class LessonMediaTag extends StatelessWidget {
       padding: EdgeInsetsDirectional.fromSTEB(16, 30, 28, 8),
       decoration: BoxDecoration(
         color: colors.secondary,
-        borderRadius: BorderRadiusDirectional.only(
-          topEnd: Radius.circular(64),
-        ),
+        borderRadius: BorderRadiusDirectional.only(topEnd: Radius.circular(64)),
       ),
       child: Text(
         mediaType.label.tr(),

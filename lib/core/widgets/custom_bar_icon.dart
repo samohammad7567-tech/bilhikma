@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
 
 class CustomBarIcon extends StatelessWidget {
@@ -30,10 +30,7 @@ class CustomBarIcon extends StatelessWidget {
         child: SizedBox(
           width: diameter,
           height: diameter,
-          child: Padding(
-            padding: EdgeInsets.all(padding ?? 12),
-            child: child,
-          ),
+          child: Padding(padding: EdgeInsets.all(padding ?? 12), child: child),
         ),
       ),
     );

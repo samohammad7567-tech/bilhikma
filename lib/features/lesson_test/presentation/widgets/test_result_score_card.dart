@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/lang_keys.dart';
@@ -18,7 +18,10 @@ class TestResultScoreCard extends StatelessWidget {
     final bool passed = result.isPassed == true;
 
     return Container(
-      padding: EdgeInsets.symmetric(vertical: (18).h(context), horizontal: (12).w(context)),
+      padding: EdgeInsets.symmetric(
+        vertical: (18).h(context),
+        horizontal: (12).w(context),
+      ),
       decoration: BoxDecoration(
         color: passed
             ? colors.tertiaryContainer

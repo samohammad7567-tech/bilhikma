@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 
 import '../constants/app_countries.dart';
@@ -52,14 +52,14 @@ class _CountryPickerSheetState extends State<CountryPickerSheet> {
     final String language = context.locale.languageCode;
 
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: MyScreenSize.keyboardHeight(context),
-      ),
+      padding: EdgeInsets.only(bottom: MyScreenSize.keyboardHeight(context)),
       child: Container(
         height: MyScreenSize.heightFraction(context, 0.78),
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular((24).r(context))),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular((24).r(context)),
+          ),
         ),
         child: SafeArea(
           top: false,
@@ -70,7 +70,12 @@ class _CountryPickerSheetState extends State<CountryPickerSheet> {
               const SheetHandle(),
 
               Padding(
-                padding: EdgeInsets.fromLTRB((20).w(context), (16).h(context), (20).w(context), (12).h(context)),
+                padding: EdgeInsets.fromLTRB(
+                  (20).w(context),
+                  (16).h(context),
+                  (20).w(context),
+                  (12).h(context),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,

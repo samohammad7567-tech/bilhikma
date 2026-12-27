@@ -46,11 +46,7 @@ List<String> _blanks(
   return values;
 }
 
-String _blankLabel(
-  TestQuestionModel? question,
-  String blankId,
-  Object? value,
-) {
+String _blankLabel(TestQuestionModel? question, String blankId, Object? value) {
   Object? raw = value;
   if (raw is Map) {
     raw =

@@ -207,9 +207,7 @@ class _MatchResolver {
 
     return _MatchSide(
       text: _firstText(<Object?>[text, item?.text]),
-      imageUrl: MediaUrl.resolve(
-        _firstText(<Object?>[image, item?.imageUrl]),
-      ),
+      imageUrl: MediaUrl.resolve(_firstText(<Object?>[image, item?.imageUrl])),
     );
   }
 
@@ -219,14 +217,13 @@ class _MatchResolver {
     Map<String, TestMatchItemModel> target,
     String side,
   ) {
-    for (final TestMatchItemModel item in items ?? const <TestMatchItemModel>[]) {
+    for (final TestMatchItemModel item
+        in items ?? const <TestMatchItemModel>[]) {
       target[item.id] = item;
     }
 
     final Map<String, dynamic>? details = _asMap(options['details']);
-    final Map<String, dynamic>? pairs = _asMap(
-      (details ?? options)['pairs'],
-    );
+    final Map<String, dynamic>? pairs = _asMap((details ?? options)['pairs']);
     final Object? raw = pairs?[side];
     if (raw is! List) return;
 

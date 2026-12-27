@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
 
 class VideoLiveBadge extends StatelessWidget {
@@ -9,7 +9,10 @@ class VideoLiveBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: (10).w(context), vertical: (5).h(context)),
+      padding: EdgeInsets.symmetric(
+        horizontal: (10).w(context),
+        vertical: (5).h(context),
+      ),
       decoration: BoxDecoration(
         color: Colors.red.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular((6).r(context)),

@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../themes/app_theme.dart';
@@ -29,12 +29,19 @@ class ComingSoonSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular((24).r(context))),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular((24).r(context)),
+        ),
       ),
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: EdgeInsets.fromLTRB((24).w(context), (12).h(context), (24).w(context), (20).h(context)),
+          padding: EdgeInsets.fromLTRB(
+            (24).w(context),
+            (12).h(context),
+            (24).w(context),
+            (20).h(context),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[

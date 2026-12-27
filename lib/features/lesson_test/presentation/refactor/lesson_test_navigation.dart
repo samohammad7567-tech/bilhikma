@@ -23,7 +23,7 @@ mixin LessonTestNavigation on State<LessonTestScreen> {
     if (widget.args.openResult) return LangKeys.testResult.tr();
     if (state.isResult) return LangKeys.testResult.tr();
     if (state.isRunning || (state.hasFailed && state.attempt != null)) {
-      return LangKeys.lessonTest.tr();
+      return widget.runningTitle ?? LangKeys.lessonTest.tr();
     }
     return widget.introTitle ?? LangKeys.testStart.tr();
   }

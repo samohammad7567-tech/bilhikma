@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../themes/app_theme.dart';
@@ -107,7 +107,10 @@ class CustomTextField extends StatelessWidget {
         ),
         contentPadding:
             contentPadding ??
-            EdgeInsets.symmetric(horizontal: (20).w(context), vertical: (16).h(context)),
+            EdgeInsets.symmetric(
+              horizontal: (20).w(context),
+              vertical: (16).h(context),
+            ),
         counterText: '',
         filled: filled,
         fillColor: fillColour ?? Theme.of(context).colorScheme.tertiary,

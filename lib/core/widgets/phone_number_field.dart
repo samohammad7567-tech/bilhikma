@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -145,7 +145,10 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
           keyboardType: TextInputType.phone,
           suffixIcon: widget.suffixIcon,
           prefixIcon: Padding(
-            padding: EdgeInsetsDirectional.only(start: (16).w(context), end: (8).h(context)),
+            padding: EdgeInsetsDirectional.only(
+              start: (16).w(context),
+              end: (8).h(context),
+            ),
             child: Text(
               _country.displayDialCode,
               textDirection: TextDirection.ltr,
@@ -166,7 +169,10 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
         SizedBox(height: (6).h(context)),
 
         Padding(
-          padding: EdgeInsetsDirectional.only(start: (4).w(context), end: (4).h(context)),
+          padding: EdgeInsetsDirectional.only(
+            start: (4).w(context),
+            end: (4).h(context),
+          ),
           child: Text(
             'phone_hint_without_country_code'.tr(),
             textAlign: TextAlign.start,
@@ -206,7 +212,10 @@ class _CountrySelectorTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: radius,
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: (16).w(context), vertical: (14).h(context)),
+          padding: EdgeInsets.symmetric(
+            horizontal: (16).w(context),
+            vertical: (14).h(context),
+          ),
           decoration: BoxDecoration(
             color: fill,
             borderRadius: radius,

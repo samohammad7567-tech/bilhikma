@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../themes/app_theme.dart';
@@ -26,9 +26,14 @@ class LogoutConfirmDialog extends StatelessWidget {
       backgroundColor: colors.surface,
       elevation: (0).r(context),
       insetPadding: EdgeInsets.symmetric(horizontal: (28).w(context)),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular((20).r(context))),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular((20).r(context)),
+      ),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: (18).w(context), vertical: (20).h(context)),
+        padding: EdgeInsets.symmetric(
+          horizontal: (18).w(context),
+          vertical: (20).h(context),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -42,7 +47,9 @@ class LogoutConfirmDialog extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: AppTheme.styles(context).bodySmall.copyWith(height: 1.7.h(context)),
+              style: AppTheme.styles(
+                context,
+              ).bodySmall.copyWith(height: 1.7.h(context)),
             ),
 
             SizedBox(height: (22).h(context)),

@@ -44,7 +44,7 @@ class CurrentUser {
     );
   }
 
-  static void clear() => CacheUtil.remove(key: CacheKeys.cachedUserKey);
+  static Future<void> clear() => CacheUtil.remove(key: CacheKeys.cachedUserKey);
   static Future<void> setCaptureExemption(bool canCaptureScreen) async {
     final Map<String, dynamic>? user = _decode();
     if (user == null || user['can_capture_screen'] == canCaptureScreen) return;

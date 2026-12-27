@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/themes/app_theme.dart';
 import 'test_audio_button.dart';
@@ -66,9 +66,9 @@ class TestPairTile extends StatelessWidget {
                 child: hasText
                     ? TestHtmlText(
                         text,
-                        style: AppTheme.styles(context)
-                            .cardBlurb
-                            .copyWith(color: colors.onSurface),
+                        style: AppTheme.styles(
+                          context,
+                        ).cardBlurb.copyWith(color: colors.onSurface),
                       )
                     : const SizedBox.shrink(),
               ),
@@ -88,18 +88,18 @@ class TestPairTile extends StatelessWidget {
   }
 
   Widget _image(BuildContext context, String url) => Padding(
-        padding: EdgeInsets.symmetric(vertical: (2).h(context)),
-        child: SizedBox(
-          width: (48).w(context),
-          height: (48).h(context),
-          child: TestMediaImage(
-            url: url,
-            radius: 10,
-            padding: EdgeInsets.all((3).r(context)),
-            elevated: false,
-          ),
-        ),
-      );
+    padding: EdgeInsets.symmetric(vertical: (2).h(context)),
+    child: SizedBox(
+      width: (48).w(context),
+      height: (48).h(context),
+      child: TestMediaImage(
+        url: url,
+        radius: 10,
+        padding: EdgeInsets.all((3).r(context)),
+        elevated: false,
+      ),
+    ),
+  );
 
   String? _present(String? value) {
     final String text = value?.trim() ?? '';

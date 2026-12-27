@@ -58,7 +58,7 @@ class CacheUtil {
     return _prefs?.get(key);
   }
 
-  static void remove({required String key}) {
-    _prefs?.remove(key);
+  static Future<void> remove({required String key}) async {
+    await _prefs?.remove(key);
   }
 }

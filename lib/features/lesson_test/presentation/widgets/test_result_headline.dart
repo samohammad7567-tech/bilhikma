@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/lang_keys.dart';
@@ -19,9 +19,7 @@ class TestResultHeadline extends StatelessWidget {
     return Column(
       children: <Widget>[
         Text(
-          passed
-              ? LangKeys.congratulations.tr()
-              : LangKeys.testFailed.tr(),
+          passed ? LangKeys.congratulations.tr() : LangKeys.testFailed.tr(),
           textAlign: TextAlign.center,
           maxLines: 1,
           style: AppTheme.styles(context).statusTitle.copyWith(
@@ -32,9 +30,7 @@ class TestResultHeadline extends StatelessWidget {
         SizedBox(height: (6).h(context)),
 
         Text(
-          passed
-              ? LangKeys.testPassedNote.tr()
-              : LangKeys.quizFailedNote.tr(),
+          passed ? LangKeys.testPassedNote.tr() : LangKeys.quizFailedNote.tr(),
           textAlign: TextAlign.center,
           style: AppTheme.styles(context).labelStrong,
         ),

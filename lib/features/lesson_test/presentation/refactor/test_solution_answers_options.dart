@@ -40,7 +40,10 @@ List<QuizReviewAnswer> _correctOptionItems(
       final String id = _idOf(item);
       final String? text =
           _stringOf(
-            item['text'] ?? item['label'] ?? item['option_text'] ?? item['answer'],
+            item['text'] ??
+                item['label'] ??
+                item['option_text'] ??
+                item['answer'],
           ) ??
           _optionLabel(question, id) ??
           (id.isEmpty ? null : id);

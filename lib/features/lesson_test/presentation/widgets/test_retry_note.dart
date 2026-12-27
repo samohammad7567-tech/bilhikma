@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/lang_keys.dart';
@@ -22,14 +22,21 @@ class TestRetryNote extends StatelessWidget {
     final ColorScheme colors = Theme.of(context).colorScheme;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: (12).w(context), vertical: (14).h(context)),
+      padding: EdgeInsets.symmetric(
+        horizontal: (12).w(context),
+        vertical: (14).h(context),
+      ),
       decoration: BoxDecoration(
         color: colors.primaryContainer.withValues(alpha: 0.25),
         borderRadius: BorderRadius.circular((8).r(context)),
       ),
       child: Row(
         children: <Widget>[
-          Icon(Icons.info_outline, size: (18).r(context), color: colors.onSurfaceVariant),
+          Icon(
+            Icons.info_outline,
+            size: (18).r(context),
+            color: colors.onSurfaceVariant,
+          ),
 
           SizedBox(width: (8).w(context)),
 

@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../enums/media_source_enum.dart';
@@ -18,7 +18,10 @@ class LessonSourceBadge extends StatelessWidget {
     );
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: (10).w(context), vertical: (4).h(context)),
+      padding: EdgeInsets.symmetric(
+        horizontal: (10).w(context),
+        vertical: (4).h(context),
+      ),
       decoration: BoxDecoration(
         color: badge.background,
         borderRadius: BorderRadius.circular((6).r(context)),

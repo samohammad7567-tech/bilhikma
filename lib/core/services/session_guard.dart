@@ -24,6 +24,35 @@ class SessionGuard {
   static const String _logName = 'session_guard';
 
   static bool _isSigningOut = false;
+  static bool _isDeletingAccount = false;
+  static String? _deferredSignOutNotice;
+
+  static bool get isDeletingAccount => _isDeletingAccount;
+
+  /// Gives the deletion response priority over session refusals from other
+  /// requests. If deletion fails, any deferred refusal still ends the session.
+  static Future<void> signOutAfterAccountDeletion({
+    required Future<String?> Function() deleteAccount,
+    required VoidCallback resetProfile,
+  }) async {
+    if (_isSigningOut || _isDeletingAccount) return;
+    _isDeletingAccount = true;
+
+    try {
+      final String? message = await deleteAccount();
+      if (message != null) {
+        _deferredSignOutNotice = null;
+        await _signOut(successMessage: message, onCleared: resetProfile);
+      }
+    } finally {
+      _isDeletingAccount = false;
+      final String? notice = _deferredSignOutNotice;
+      _deferredSignOutNotice = null;
+      if (notice != null && DeviceSessionService.hasSession) {
+        await _signOut(noticeKey: notice, onCleared: resetProfile);
+      }
+    }
+  }
 
   /// Ends the session when the code a request was refused with says it is
   /// over, and does nothing otherwise.
@@ -60,6 +89,19 @@ class SessionGuard {
   /// ends its session in the cubit before the dialog it shows gets here — and
   /// that screen must not be left standing.
   static Future<void> forceSignOut({String? noticeKey}) async {
+    if (_isDeletingAccount && noticeKey != null) {
+      _deferredSignOutNotice ??= noticeKey;
+      return;
+    }
+
+    await _signOut(noticeKey: noticeKey);
+  }
+
+  static Future<void> _signOut({
+    String? noticeKey,
+    String? successMessage,
+    VoidCallback? onCleared,
+  }) async {
     if (_isSigningOut) return;
     _isSigningOut = true;
 
@@ -67,6 +109,7 @@ class SessionGuard {
       final bool hadSession = DeviceSessionService.hasSession;
 
       await DeviceSessionService.clear();
+      onCleared?.call();
 
       final NavigatorState? navigator =
           getIt<GlobalKey<NavigatorState>>().currentState;
@@ -84,17 +127,29 @@ class SessionGuard {
         (Route<dynamic> route) => false,
       );
 
-      if (noticeKey != null && hadSession) _showNotice(navigator, noticeKey);
+      if (successMessage != null) {
+        _showNotice(navigator, successMessage, success: true);
+      } else if (noticeKey != null && hadSession) {
+        _showNotice(navigator, noticeKey.tr());
+      }
     } finally {
       _isSigningOut = false;
     }
   }
 
-  static void _showNotice(NavigatorState navigator, String noticeKey) {
+  static void _showNotice(
+    NavigatorState navigator,
+    String message, {
+    bool success = false,
+  }) {
     WidgetsBinding.instance.addPostFrameCallback((Duration _) {
       if (!navigator.mounted) return;
 
-      AppToast.error(navigator.context, noticeKey.tr());
+      if (success) {
+        AppToast.success(navigator.context, message);
+      } else {
+        AppToast.error(navigator.context, message);
+      }
     });
   }
 }

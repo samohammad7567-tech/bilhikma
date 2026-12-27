@@ -12,6 +12,9 @@ class LessonTestRepo {
   Future<LessonTestModel> fetchQuiz(int contentId) =>
       dataSource.fetchQuiz(contentId);
 
+  Future<LessonTestModel> fetchAssessment(int assessmentId) =>
+      dataSource.fetchAssessment(assessmentId);
+
   Future<QuizAttemptModel> startAttempt(int quizId) =>
       dataSource.startAttempt(quizId);
 

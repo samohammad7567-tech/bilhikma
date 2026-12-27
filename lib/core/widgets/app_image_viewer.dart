@@ -1,4 +1,4 @@
-﻿import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
@@ -124,7 +124,10 @@ class _AppImageViewerState extends State<AppImageViewer> {
                       textAlign: TextAlign.center,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: Colors.white70, fontSize: (14).sp(context)),
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: (14).sp(context),
+                      ),
                     ),
                   ),
               ],
@@ -139,7 +142,11 @@ class _AppImageViewerState extends State<AppImageViewer> {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(Icons.broken_image_outlined, color: Colors.white54, size: (44).r(context)),
+        Icon(
+          Icons.broken_image_outlined,
+          color: Colors.white54,
+          size: (44).r(context),
+        ),
 
         SizedBox(height: (10).h(context)),
 

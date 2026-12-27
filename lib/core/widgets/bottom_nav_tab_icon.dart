@@ -17,7 +17,7 @@ class BottomNavTabIcon extends StatelessWidget {
   // Max clamp values — all test screen widths (390–1180 px) exceed the
   // thresholds where the responsive fractions would fall below the max,
   // so the rendered size always equals these constants.
-  static const double iconSize = 24.0;      // (w * 0.075).clamp(16, 24)
+  static const double iconSize = 24.0; // (w * 0.075).clamp(16, 24)
   static const double haloDiameter = 44.0; // (w * 0.15).clamp(34, 44)
 
   @override

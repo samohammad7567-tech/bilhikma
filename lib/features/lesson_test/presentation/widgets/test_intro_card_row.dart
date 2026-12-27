@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/themes/app_theme.dart';
 import 'test_intro_card.dart';
@@ -25,7 +25,11 @@ class TestIntroCardRow extends StatelessWidget {
               color: colors.secondary,
               borderRadius: BorderRadius.circular((10).r(context)),
             ),
-            child: Icon(row.icon, size: (20).r(context), color: colors.onSecondary),
+            child: Icon(
+              row.icon,
+              size: (20).r(context),
+              color: colors.onSecondary,
+            ),
           ),
           SizedBox(width: (12).w(context)),
 

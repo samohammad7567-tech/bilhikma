@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/app_image_viewer.dart';
 import 'test_audio_button.dart';
@@ -40,7 +40,10 @@ class TestQuestionMedia extends StatelessWidget {
         onTap: () => AppImageViewer.open(context, url: url),
         child: AspectRatio(
           aspectRatio: 16 / 9,
-          child: TestMediaImage(url: url, padding: EdgeInsets.all((8).r(context))),
+          child: TestMediaImage(
+            url: url,
+            padding: EdgeInsets.all((8).r(context)),
+          ),
         ),
       ),
     );

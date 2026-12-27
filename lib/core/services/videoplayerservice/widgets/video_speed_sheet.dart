@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../video_player_options.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
@@ -25,7 +25,9 @@ class VideoSpeedSheet extends StatelessWidget {
       context: context,
       backgroundColor: options.backgroundColor,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular((20).r(context))),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular((20).r(context)),
+        ),
       ),
       builder: (BuildContext sheetContext) => VideoSpeedSheet(
         options: options,
@@ -45,7 +47,12 @@ class VideoSpeedSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Padding(
-            padding: EdgeInsets.fromLTRB((16).w(context), (12).h(context), (16).w(context), (8).h(context)),
+            padding: EdgeInsets.fromLTRB(
+              (16).w(context),
+              (12).h(context),
+              (16).w(context),
+              (8).h(context),
+            ),
             child: Text(
               options.speedSheetTitle,
               style: TextStyle(

@@ -124,14 +124,34 @@ void main() {
       expect(quiz.isSupported, isTrue);
     });
 
-    test('parses midterm and final_exam as unsupported', () {
-      for (final String type in <String>['midterm', 'final_exam']) {
-        final LessonTestModel quiz = LessonTestModel.fromJson(
-          <String, dynamic>{'id': 2, 'title': 'Assessment', 'type': type},
-        );
+    test('supports midterm and practice, not final_exam', () {
+      for (final String type in <String>['midterm', 'practice']) {
+        final LessonTestModel quiz = LessonTestModel.fromJson(<String, dynamic>{
+          'id': 2,
+          'title': 'Assessment',
+          'type': type,
+        });
 
-        expect(quiz.isSupported, isFalse);
+        expect(quiz.isSupported, isTrue, reason: type);
       }
+      final LessonTestModel finalExam = LessonTestModel.fromJson(
+        <String, dynamic>{'id': 2, 'title': 'Exam', 'type': 'final_exam'},
+      );
+      expect(finalExam.isSupported, isFalse);
+    });
+
+    test('parses a standalone midterm without a lesson', () {
+      final LessonTestModel quiz = LessonTestModel.fromJson(<String, dynamic>{
+        'id': 84,
+        'type': 'midterm',
+        'content_id': null,
+        'title': 'مذاكرة أصول الفقه الفصلية',
+        'question_count': 4,
+      });
+
+      expect(quiz.type, AssessmentType.midterm);
+      expect(quiz.contentId, isNull);
+      expect(quiz.isSupported, isTrue);
     });
 
     test('treats an unknown explicit type as unsupported', () {
@@ -1040,48 +1060,48 @@ void main() {
       ]);
     });
 
-    test('resolves matching images for the given answer without a question', () {
-      const QuizQuestionResultModel result = QuizQuestionResultModel(
-        questionId: '50',
-        questionType: TestQuestionType.matchPairs,
-        givenAnswer: <String, dynamic>{
-          'matches': <String, dynamic>{
-            'right007': 'red',
-            'right008': 'blue',
+    test(
+      'resolves matching images for the given answer without a question',
+      () {
+        const QuizQuestionResultModel result = QuizQuestionResultModel(
+          questionId: '50',
+          questionType: TestQuestionType.matchPairs,
+          givenAnswer: <String, dynamic>{
+            'matches': <String, dynamic>{'right007': 'red', 'right008': 'blue'},
           },
-        },
-        solution: <String, dynamic>{
-          'details': <String, dynamic>{
-            'pairs': <Map<String, dynamic>>[
-              <String, dynamic>{
-                'id': 'red',
-                'right_id': 'right007',
-                'left_image_path': 'qa-quiz-fields/card-a.png',
-                'right_image_path': 'qa-quiz-fields/card-a.png',
-              },
-              <String, dynamic>{
-                'id': 'blue',
-                'right_id': 'right008',
-                'left_image_path': 'qa-quiz-fields/card-b.png',
-                'right_image_path': 'qa-quiz-fields/card-b.png',
-              },
-            ],
+          solution: <String, dynamic>{
+            'details': <String, dynamic>{
+              'pairs': <Map<String, dynamic>>[
+                <String, dynamic>{
+                  'id': 'red',
+                  'right_id': 'right007',
+                  'left_image_path': 'qa-quiz-fields/card-a.png',
+                  'right_image_path': 'qa-quiz-fields/card-a.png',
+                },
+                <String, dynamic>{
+                  'id': 'blue',
+                  'right_id': 'right008',
+                  'left_image_path': 'qa-quiz-fields/card-b.png',
+                  'right_image_path': 'qa-quiz-fields/card-b.png',
+                },
+              ],
+            },
           },
-        },
-      );
+        );
 
-      final List<QuizReviewAnswer> given = TestGivenAnswers.itemsOf(result);
+        final List<QuizReviewAnswer> given = TestGivenAnswers.itemsOf(result);
 
-      expect(given, hasLength(2));
-      expect(given[0].imageUrls, <String>[
-        'https://bilhikma.tech/storage/qa-quiz-fields/card-a.png',
-        'https://bilhikma.tech/storage/qa-quiz-fields/card-a.png',
-      ]);
-      expect(given[1].imageUrls, <String>[
-        'https://bilhikma.tech/storage/qa-quiz-fields/card-b.png',
-        'https://bilhikma.tech/storage/qa-quiz-fields/card-b.png',
-      ]);
-    });
+        expect(given, hasLength(2));
+        expect(given[0].imageUrls, <String>[
+          'https://bilhikma.tech/storage/qa-quiz-fields/card-a.png',
+          'https://bilhikma.tech/storage/qa-quiz-fields/card-a.png',
+        ]);
+        expect(given[1].imageUrls, <String>[
+          'https://bilhikma.tech/storage/qa-quiz-fields/card-b.png',
+          'https://bilhikma.tech/storage/qa-quiz-fields/card-b.png',
+        ]);
+      },
+    );
 
     test('keeps every submitted matching pair with the same images', () {
       const TestQuestionModel question = TestQuestionModel(
@@ -1302,15 +1322,14 @@ void main() {
           'allow_one_to_many_matching': false,
         },
       };
-      final TestQuestionModel question = TestQuestionModel.fromJson(
-        <String, dynamic>{
-          'question_id': 50,
-          'question_type': 'matching',
-          'question_text': '13 - صل الصورة بصورتها',
-          'score': 4,
-          'options': options,
-        },
-      );
+      final TestQuestionModel question =
+          TestQuestionModel.fromJson(<String, dynamic>{
+            'question_id': 50,
+            'question_type': 'matching',
+            'question_text': '13 - صل الصورة بصورتها',
+            'score': 4,
+            'options': options,
+          });
       final QuizQuestionResultModel result = QuizQuestionResultModel.fromJson(
         <String, dynamic>{
           'question_id': 50,
@@ -1320,10 +1339,7 @@ void main() {
           'answer_status': 'partial',
           'awarded_score': 2,
           'given_answer': <String, dynamic>{
-            'matches': <String, dynamic>{
-              'right007': 'blue',
-              'right008': 'red',
-            },
+            'matches': <String, dynamic>{'right007': 'blue', 'right008': 'red'},
           },
           'solution': <String, dynamic>{
             'details': <String, dynamic>{
@@ -1379,7 +1395,10 @@ void main() {
       expect(solution, hasLength(2));
       expect(solution[0].imageUrls, <String>[cardA, cardA]);
       expect(solution[1].imageUrls, <String>[cardB, cardB]);
-      expect(solution.every((QuizReviewAnswer item) => item.text.isEmpty), isTrue);
+      expect(
+        solution.every((QuizReviewAnswer item) => item.text.isEmpty),
+        isTrue,
+      );
 
       expect(given, hasLength(2));
       expect(given[0].imageUrls, <String>[cardB, cardA]);

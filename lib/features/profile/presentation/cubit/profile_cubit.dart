@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/utils/error_mapper.dart';
 import '../../data/models/profile_model.dart';
 import '../../data/repos/profile_repo.dart';
@@ -31,6 +33,29 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   /// Re-reads the profile without clearing what is already on screen.
   Future<void> refresh() => _load();
+
+  /// Returns a success message or emits a mapped error if deletion fails.
+  Future<String?> deleteAccount() async {
+    if (state.isDeleting) return null;
+
+    emit(state.copyWith(isDeleting: true));
+
+    try {
+      return await repo.deleteAccount() ?? LangKeys.accountDeleted.tr();
+    } catch (error) {
+      if (!isClosed && state.isDeleting) {
+        // Session refusals get their own notice on the login screen.
+        final AppException failure = ErrorMapper.toException(error);
+        emit(
+          state.copyWith(
+            isDeleting: false,
+            errorKey: failure.endsSession ? null : ErrorMapper.map(error),
+          ),
+        );
+      }
+      return null;
+    }
+  }
 
   /// Saves the edited fields, then re-reads the profile so every consumer
   /// rebuilds from the server's version of the user in one emit.

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/themes/app_theme.dart';
 import 'test_audio_button.dart';
@@ -44,14 +44,15 @@ class TestSentenceTile extends StatelessWidget {
               child: Row(
                 children: <Widget>[
                   if (image != null) _image(context, image),
-                  if (image != null && hasText) SizedBox(width: (10).w(context)),
+                  if (image != null && hasText)
+                    SizedBox(width: (10).w(context)),
                   if (hasText)
                     Expanded(
                       child: TestHtmlText(
                         text,
-                        style: AppTheme.styles(context)
-                            .cardBlurb
-                            .copyWith(color: colors.onSurface),
+                        style: AppTheme.styles(
+                          context,
+                        ).cardBlurb.copyWith(color: colors.onSurface),
                       ),
                     ),
                 ],
@@ -77,18 +78,18 @@ class TestSentenceTile extends StatelessWidget {
   }
 
   Widget _image(BuildContext context, String url) => Padding(
-        padding: EdgeInsets.symmetric(vertical: (2).h(context)),
-        child: SizedBox(
-          width: (64).w(context),
-          height: (64).h(context),
-          child: TestMediaImage(
-            url: url,
-            radius: 10,
-            padding: EdgeInsets.all((3).r(context)),
-            elevated: false,
-          ),
-        ),
-      );
+    padding: EdgeInsets.symmetric(vertical: (2).h(context)),
+    child: SizedBox(
+      width: (64).w(context),
+      height: (64).h(context),
+      child: TestMediaImage(
+        url: url,
+        radius: 10,
+        padding: EdgeInsets.all((3).r(context)),
+        elevated: false,
+      ),
+    ),
+  );
 
   String? _present(String? value) {
     final String text = value?.trim() ?? '';

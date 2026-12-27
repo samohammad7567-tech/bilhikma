@@ -14,6 +14,7 @@ class LessonTestScreen extends StatefulWidget {
   const LessonTestScreen({
     required this.args,
     this.introTitle,
+    this.runningTitle,
     this.introHeader,
     this.introOverview,
     super.key,
@@ -21,6 +22,9 @@ class LessonTestScreen extends StatefulWidget {
 
   final LessonTestArgs args;
   final String? introTitle;
+
+  /// Title while the test runs; defaults to the lesson test title.
+  final String? runningTitle;
   final Widget Function(VoidCallback onBack)? introHeader;
   final Widget Function(LessonTestModel)? introOverview;
 

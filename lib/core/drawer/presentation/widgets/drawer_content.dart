@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import 'drawer_menu_list.dart';
@@ -29,7 +29,12 @@ class DrawerContent extends StatelessWidget {
         SafeArea(
           top: false,
           child: Padding(
-            padding: EdgeInsets.fromLTRB((16).w(context), (12).h(context), (16).w(context), (16).h(context)),
+            padding: EdgeInsets.fromLTRB(
+              (16).w(context),
+              (12).h(context),
+              (16).w(context),
+              (16).h(context),
+            ),
             child: CustomButton(
               onPressed: () => DrawerNavigation.logout(context),
               text: 'logout'.tr(),

@@ -13,6 +13,15 @@ enum AssessmentType {
 
   bool get isLessonQuiz => this == AssessmentType.lessonQuiz;
 
+  /// Types a student can sit in the app. They all share the lesson quiz
+  /// attempt flow; only lesson quizzes are bound to a lesson.
+  bool get isSupported => switch (this) {
+    AssessmentType.lessonQuiz ||
+    AssessmentType.practice ||
+    AssessmentType.midterm => true,
+    AssessmentType.finalExam || AssessmentType.unknown => false,
+  };
+
   static AssessmentType fromJson(
     Object? value, {
     AssessmentType fallback = AssessmentType.lessonQuiz,

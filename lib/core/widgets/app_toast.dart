@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 
@@ -143,7 +143,10 @@ class _ToastViewState extends State<_ToastView>
             child: GestureDetector(
               onTap: _dismiss,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: (14).w(context), vertical: (12).h(context)),
+                padding: EdgeInsets.symmetric(
+                  horizontal: (14).w(context),
+                  vertical: (12).h(context),
+                ),
                 decoration: BoxDecoration(
                   color: colors.secondary,
                   borderRadius: BorderRadius.circular((14).r(context)),

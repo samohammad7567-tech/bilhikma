@@ -6,6 +6,8 @@ class ProfileRepo {
 
   final ProfileDataSource dataSource;
 
+  Future<String?> deleteAccount() => dataSource.deleteAccount();
+
   Future<ProfileModel> fetchProfile() => dataSource.fetchProfile();
 
   ProfileModel? cachedProfile() => dataSource.cachedProfile();

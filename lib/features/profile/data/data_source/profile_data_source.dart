@@ -9,6 +9,10 @@ class ProfileDataSource {
 
   final ApiClient client;
 
+  /// Deletes the signed-in account and revokes its session in the same call.
+  Future<String?> deleteAccount() async =>
+      (await client.delete(ApiEndpoints.account)).message;
+
   Future<ProfileModel> fetchProfile() async {
     final ProfileModel profile = await client.getObject<ProfileModel>(
       ApiEndpoints.profile,

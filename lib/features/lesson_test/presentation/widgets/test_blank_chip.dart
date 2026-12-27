@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/themes/app_theme.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
@@ -25,7 +25,10 @@ class TestBlankChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular((6).r(context)),
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: (4).w(context), vertical: (2).h(context)),
+          padding: EdgeInsets.symmetric(
+            horizontal: (4).w(context),
+            vertical: (2).h(context),
+          ),
           decoration: BoxDecoration(
             color: isSelected
                 ? colors.tertiaryContainer.withValues(alpha: 0.6)
@@ -41,7 +44,10 @@ class TestBlankChip extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular((8).r(context)),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: (10).w(context), vertical: (6).h(context)),
+        padding: EdgeInsets.symmetric(
+          horizontal: (10).w(context),
+          vertical: (6).h(context),
+        ),
         decoration: BoxDecoration(
           color: colors.tertiaryContainer,
           borderRadius: BorderRadius.circular((8).r(context)),

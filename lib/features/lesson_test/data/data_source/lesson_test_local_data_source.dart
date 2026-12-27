@@ -32,8 +32,7 @@ class LessonTestSavedAnswersModel {
 
     return LessonTestSavedAnswersModel(
       attemptId: int.tryParse('${json['attempt_id']}') ?? 0,
-      quizId:
-          int.tryParse('${json['assessment_id'] ?? json['quiz_id']}') ?? 0,
+      quizId: int.tryParse('${json['assessment_id'] ?? json['quiz_id']}') ?? 0,
       updatedAt: DateTime.tryParse('${json['updated_at']}') ?? DateTime.now(),
       answers: answers,
     );

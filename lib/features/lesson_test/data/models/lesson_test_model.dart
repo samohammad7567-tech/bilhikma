@@ -52,7 +52,7 @@ class LessonTestModel {
   final bool hasOpenAttempt;
   final QuizOpenAttemptModel? openAttempt;
 
-  bool get isSupported => type.isLessonQuiz;
+  bool get isSupported => type.isSupported;
 
   bool get hasTimeLimit => timeLimitMinutes != null && timeLimitMinutes! > 0;
 

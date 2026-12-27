@@ -69,6 +69,11 @@ class AuthInterceptor extends Interceptor {
       return handler.reject(err);
     }
 
+    if (SessionGuard.isDeletingAccount) {
+      await _handleLogoutOnce();
+      return handler.reject(err);
+    }
+
     final alreadyRetried = requestOptions.extra['auth_retry'] == true;
 
     if (alreadyRetried) {
@@ -163,19 +168,25 @@ class AuthInterceptor extends Interceptor {
 
       final session = RefreshTokenResponseModel.fromData(data);
 
-      if (!session.hasSession) {
+      if (!session.hasSession ||
+          SessionGuard.isDeletingAccount ||
+          CacheUtil.get(key: 'token') != accessToken) {
         return null;
       }
 
       final newAccessToken = session.accessToken;
       final newRefreshToken = session.refreshToken ?? refreshToken;
 
-      await CacheUtil.setString(key: 'token', value: newAccessToken);
+      await Future.wait<void>(<Future<void>>[
+        CacheUtil.setString(key: 'token', value: newAccessToken),
+        CacheUtil.setString(key: 'refresh_token', value: newRefreshToken),
+      ]);
 
-      await CacheUtil.setString(key: 'refresh_token', value: newRefreshToken);
+      if (CacheUtil.get(key: 'token') != newAccessToken) return null;
 
       await DeviceSessionService.bind(newAccessToken);
 
+      if (CacheUtil.get(key: 'token') != newAccessToken) return null;
       dio.options.headers['Authorization'] = 'Bearer $newAccessToken';
 
       return newAccessToken;
@@ -222,6 +233,7 @@ class AuthInterceptor extends Interceptor {
     );
   }
 
-  Future<void> _handleLogoutOnce() =>
-      SessionGuard.forceSignOut(noticeKey: ErrorMapper.sessionEndedKey);
+  Future<void> _handleLogoutOnce() => DeviceSessionService.hasSession
+      ? SessionGuard.forceSignOut(noticeKey: ErrorMapper.sessionEndedKey)
+      : Future<void>.value();
 }

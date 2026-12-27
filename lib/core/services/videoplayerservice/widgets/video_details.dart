@@ -1,4 +1,4 @@
-﻿import 'package:flutter/cupertino.dart';
+import 'package:flutter/cupertino.dart';
 
 import '../video_item.dart';
 import '../video_player_options.dart';
@@ -36,7 +36,10 @@ class VideoDetails extends StatelessWidget {
           SizedBox(height: (6).h(context)),
           Text(
             subtitle,
-            style: TextStyle(color: fg.withValues(alpha: 0.7), fontSize: (16).sp(context)),
+            style: TextStyle(
+              color: fg.withValues(alpha: 0.7),
+              fontSize: (16).sp(context),
+            ),
           ),
         ],
 

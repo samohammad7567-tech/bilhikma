@@ -2,7 +2,8 @@ class AppAssets {
   AppAssets._();
 
   static const String assetsAssessmentsIcon = 'assets/assessments_icon.svg';
-  static const String assetsAssessmentsDrawerIcon = 'assets/assessments/assessment_drawer.svg';
+  static const String assetsAssessmentsDrawerIcon =
+      'assets/assessments/assessment_drawer.svg';
   static const String assetsAssessmentsFilterIcon =
       'assets/assessments_filter_icon.svg';
 

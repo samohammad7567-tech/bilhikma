@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import 'my_screen_size.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
@@ -21,7 +21,9 @@ class CustomBottomSheet {
         maxHeight: MyScreenSize.heightFraction(context, _maxHeightFactor),
       ),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular((25).r(context))),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular((25).r(context)),
+        ),
       ),
       builder: (context) {
         final Color sheetColor =

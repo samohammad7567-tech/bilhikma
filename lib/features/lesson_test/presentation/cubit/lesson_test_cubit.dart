@@ -159,8 +159,18 @@ class LessonTestCubit extends Cubit<LessonTestState> {
     }
   }
 
+  /// Lesson quizzes load through their lesson. Assessments without a lesson
+  /// (midterm, practice) load directly by their assessment ID.
   Future<LessonTestModel> _fetchLessonQuiz() async {
-    final LessonTestModel quiz = await repo.fetchQuiz(lessonId);
+    final int? assessmentId = initialQuizId;
+    final LessonTestModel quiz;
+    if (lessonId > 0) {
+      quiz = await repo.fetchQuiz(lessonId);
+    } else if (assessmentId != null && assessmentId > 0) {
+      quiz = await repo.fetchAssessment(assessmentId);
+    } else {
+      throw const AppException(LangKeys.quizUnavailable);
+    }
     if (requireMatchingAssessment && quiz.id != initialQuizId) {
       throw const AppException(LangKeys.quizUnavailable);
     }

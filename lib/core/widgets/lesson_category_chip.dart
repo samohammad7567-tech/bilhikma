@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/lesson_view_data.dart';
@@ -39,7 +39,11 @@ class LessonCategoryChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              AppIcon(asset: category.icon, size: (18).r(context), color: foreground),
+              AppIcon(
+                asset: category.icon,
+                size: (18).r(context),
+                color: foreground,
+              ),
 
               SizedBox(width: (8).w(context)),
 

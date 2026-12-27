@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
 
 class CountBadgeBubble extends StatelessWidget {
@@ -18,7 +18,10 @@ class CountBadgeBubble extends StatelessWidget {
         color: colors.error,
         shape: BoxShape.rectangle,
         borderRadius: BorderRadius.circular((20).r(context)),
-        border: Border.all(color: colors.surfaceContainerLowest, width: 1.5.w(context)),
+        border: Border.all(
+          color: colors.surfaceContainerLowest,
+          width: 1.5.w(context),
+        ),
       ),
       child: Text(
         label,

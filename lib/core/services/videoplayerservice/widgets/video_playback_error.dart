@@ -1,4 +1,4 @@
-﻿import 'package:flutter/cupertino.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../video_player_options.dart';
@@ -41,7 +41,10 @@ class VideoPlaybackError extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: options.foregroundColor, fontSize: (14).sp(context)),
+              style: TextStyle(
+                color: options.foregroundColor,
+                fontSize: (14).sp(context),
+              ),
             ),
 
             SizedBox(height: (16).h(context)),

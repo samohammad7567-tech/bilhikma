@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/widgets/app_section_scaffold.dart';
 import '../cubit/profile_cubit.dart';
 import '../refactor/profile_body.dart';
@@ -34,10 +35,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       value: _cubit,
       child: BlocListener<ProfileCubit, ProfileState>(
         listenWhen: (ProfileState previous, ProfileState current) =>
-            current.messageKey != null,
+            current.messageKey != null ||
+            (previous.isDeleting &&
+                !current.isDeleting &&
+                current.errorKey != null),
         listener: _showMessage,
         child: AppSectionScaffold(
-          title: context.tr('profile_title'),
+          title: context.tr(LangKeys.profileTitle),
           showBack: widget.showBack,
           showMenu: !widget.showBack,
           child: const ProfileBody(),
@@ -47,6 +51,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _showMessage(BuildContext context, ProfileState state) {
+    final String? errorKey = state.errorKey;
+    if (errorKey != null) {
+      AppToast.error(context, errorKey.tr());
+      return;
+    }
+
     final String? key = state.messageKey;
     if (key == null) return;
 

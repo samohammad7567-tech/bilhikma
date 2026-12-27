@@ -1,10 +1,23 @@
 class LangKeys {
   LangKeys._();
 
+  static const String profileTitle = 'profile_title';
+  static const String editInformation = 'edit_information';
+  static const String changePassword = 'change_password';
+  static const String downloadsLog = 'downloads_log';
+  static const String deleteAccount = 'delete_account';
+  static const String deleteAccountConfirm = 'delete_account_confirm';
+  static const String deleteAccountConfirmButton = 'delete_account_confirm_button';
+  static const String accountDeleted = 'account_deleted';
+  static const String loading = 'loading';
+
   static const String assessments = 'assessments';
   static const String assessmentDrawerGroup = 'assessment_drawer_group';
   static const String retry = 'retry';
   static const String assessmentDetails = 'assessment_details';
+  static const String assessmentMidtermTitle = 'assessment_midterm_title';
+  static const String assessmentPracticeTitle = 'assessment_practice_title';
+  static const String assessmentNotOpenYet = 'assessment_not_open_yet';
   static const String assessmentStart = 'assessment_start';
   static const String assessmentSearch = 'assessment_search';
   static const String assessmentClearSearch = 'assessment_clear_search';

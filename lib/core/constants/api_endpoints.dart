@@ -22,6 +22,7 @@ class ApiEndpoints {
   static const String sendPasswordOtp = '/verify-otp';
 
   static const String profile = '/user/profile';
+  static const String account = '/user/account';
 
   static const String profilePassword = '/user/profile/password';
 
@@ -44,6 +45,9 @@ class ApiEndpoints {
       '/user/content/$contentId/assessment';
 
   static const String assessments = '/user/assessments';
+
+  static String assessment(int assessmentId) =>
+      '/user/assessments/$assessmentId';
 
   static String assessmentAttempts(int assessmentId) =>
       '/user/assessments/$assessmentId/attempts';

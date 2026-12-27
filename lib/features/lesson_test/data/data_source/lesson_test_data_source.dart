@@ -29,6 +29,20 @@ class LessonTestDataSource {
     }
   }
 
+  /// Loads an assessment that is not bound to a lesson (midterm, practice).
+  Future<LessonTestModel> fetchAssessment(int assessmentId) async {
+    try {
+      return await client.getObject<LessonTestModel>(
+        ApiEndpoints.assessment(assessmentId),
+        LessonTestModel.fromJson,
+      );
+    } on FormatException {
+      throw const AppException('quiz_unavailable');
+    } on AppException catch (error) {
+      throw QuizErrorMapper.translate(error);
+    }
+  }
+
   Future<QuizAttemptModel> startAttempt(int quizId) async {
     try {
       final ApiEnvelope envelope = await client.post(

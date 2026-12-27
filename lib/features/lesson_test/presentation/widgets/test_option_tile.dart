@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/themes/app_theme.dart';
 import 'test_audio_button.dart';
@@ -28,10 +28,10 @@ class TestOptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
-    final Color background =
-        isSelected ? colors.secondary : colors.tertiaryContainer;
-    final Color foreground =
-        isSelected ? colors.onSecondary : colors.onSurface;
+    final Color background = isSelected
+        ? colors.secondary
+        : colors.tertiaryContainer;
+    final Color foreground = isSelected ? colors.onSecondary : colors.onSurface;
 
     final String? image = _present(imageUrl);
     final String? audio = _present(audioUrl);
@@ -63,11 +63,11 @@ class TestOptionTile extends StatelessWidget {
                         label,
                         maxLines: 3,
                         style: AppTheme.styles(context).optionLabel.copyWith(
-                              color: foreground,
-                              fontWeight: isSelected
-                                  ? FontWeight.w700
-                                  : FontWeight.w600,
-                            ),
+                          color: foreground,
+                          fontWeight: isSelected
+                              ? FontWeight.w700
+                              : FontWeight.w600,
+                        ),
                       ),
               ),
               if (image != null && !showImageFirst) ...<Widget>[
@@ -86,31 +86,31 @@ class TestOptionTile extends StatelessWidget {
   }
 
   Widget _imageFirst(BuildContext context, String url) => Padding(
-        padding: EdgeInsets.symmetric(vertical: (6).h(context)),
-        child: SizedBox(
-          width: double.infinity,
-          height: (120).h(context),
-          child: TestMediaImage(
-            url: url,
-            radius: 14,
-            padding: EdgeInsets.symmetric(
-              horizontal: (10).w(context),
-              vertical: (8).h(context),
-            ),
-          ),
+    padding: EdgeInsets.symmetric(vertical: (6).h(context)),
+    child: SizedBox(
+      width: double.infinity,
+      height: (120).h(context),
+      child: TestMediaImage(
+        url: url,
+        radius: 14,
+        padding: EdgeInsets.symmetric(
+          horizontal: (10).w(context),
+          vertical: (8).h(context),
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _thumbnail(BuildContext context, String url) => SizedBox(
-        width: (56).w(context),
-        height: (56).h(context),
-        child: TestMediaImage(
-          url: url,
-          radius: 10,
-          padding: EdgeInsets.all((3).r(context)),
-          elevated: false,
-        ),
-      );
+    width: (56).w(context),
+    height: (56).h(context),
+    child: TestMediaImage(
+      url: url,
+      radius: 10,
+      padding: EdgeInsets.all((3).r(context)),
+      elevated: false,
+    ),
+  );
 
   String? _present(String? value) {
     final String text = value?.trim() ?? '';

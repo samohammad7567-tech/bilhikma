@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../constants/app_assets.dart';
 import 'card_ornament.dart';
@@ -38,7 +38,10 @@ class OrnamentedCard extends StatelessWidget {
           Padding(
             padding:
                 padding ??
-                EdgeInsets.symmetric(horizontal: (16).w(context), vertical: (12).h(context)),
+                EdgeInsets.symmetric(
+                  horizontal: (16).w(context),
+                  vertical: (12).h(context),
+                ),
             child: child,
           ),
         ],

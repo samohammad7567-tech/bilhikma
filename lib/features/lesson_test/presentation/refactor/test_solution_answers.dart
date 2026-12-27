@@ -15,6 +15,7 @@ part 'test_solution_answers_options.dart';
 part 'test_solution_answers_order.dart';
 part 'test_solution_answers_support.dart';
 part 'test_solution_answers_true_false.dart';
+
 class TestSolutionAnswers {
   TestSolutionAnswers._();
 

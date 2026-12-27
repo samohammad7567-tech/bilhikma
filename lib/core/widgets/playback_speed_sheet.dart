@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../enums/playback_speed_enum.dart';
@@ -62,7 +62,9 @@ class PlaybackSpeedSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular((24).r(context))),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular((24).r(context)),
+        ),
       ),
       child: SafeArea(
         top: false,
@@ -70,7 +72,12 @@ class PlaybackSpeedSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Padding(
-              padding: EdgeInsets.fromLTRB((16).w(context), (12).h(context), (16).w(context), (8).h(context)),
+              padding: EdgeInsets.fromLTRB(
+                (16).w(context),
+                (12).h(context),
+                (16).w(context),
+                (8).h(context),
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
@@ -92,7 +99,12 @@ class PlaybackSpeedSheet extends StatelessWidget {
                 maxHeight: MyScreenSize.heightFraction(context, 0.85),
               ),
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB((16).w(context), (0).h(context), (16).w(context), (16).h(context)),
+                padding: EdgeInsets.fromLTRB(
+                  (16).w(context),
+                  (0).h(context),
+                  (16).w(context),
+                  (16).h(context),
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
@@ -112,7 +124,9 @@ class PlaybackSpeedSheet extends StatelessWidget {
                     if (noteKey != null) ...<Widget>[
                       SizedBox(height: (8).h(context)),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: (8).w(context)),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: (8).w(context),
+                        ),
                         child: Text(
                           noteKey.tr(),
                           textAlign: TextAlign.center,
@@ -158,7 +172,9 @@ class _Option extends StatelessWidget {
       onTap: isLocked ? null : onTap,
       dense: true,
       contentPadding: EdgeInsets.symmetric(horizontal: (8).w(context)),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular((10).r(context))),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular((10).r(context)),
+      ),
       title: Text(
         speed.isNormal ? LangKeys.playbackSpeedNormal.tr() : speed.label,
         maxLines: 1,

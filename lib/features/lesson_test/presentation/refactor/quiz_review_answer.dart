@@ -26,7 +26,8 @@ class QuizReviewAnswer {
   final String? secondaryImageUrl;
   final String? feedback;
 
-  List<String> get imageUrls => _imageList(<String?>[imageUrl, secondaryImageUrl]);
+  List<String> get imageUrls =>
+      _imageList(<String?>[imageUrl, secondaryImageUrl]);
 
   bool get isEmpty => text.trim().isEmpty && imageUrls.isEmpty;
 

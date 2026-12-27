@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/themes/app_theme.dart';
 import 'test_html_text.dart';
@@ -29,7 +29,10 @@ class TestWordChip extends StatelessWidget {
         child: InkWell(
           onTap: isUsed ? null : onTap,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: (14).w(context), vertical: (10).h(context)),
+            padding: EdgeInsets.symmetric(
+              horizontal: (14).w(context),
+              vertical: (10).h(context),
+            ),
             child: TestHtmlText(
               label,
               maxLines: 1,

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/cupertino.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../utils/my_screen_size.dart';
@@ -90,7 +90,12 @@ class ExpandedVideoPlayer extends StatelessWidget {
 
               Expanded(
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB((20).w(context), (18).h(context), (20).w(context), (28).h(context)),
+                  padding: EdgeInsets.fromLTRB(
+                    (20).w(context),
+                    (18).h(context),
+                    (20).w(context),
+                    (28).h(context),
+                  ),
                   child:
                       options.detailsBuilder?.call(context, item) ??
                       VideoDetails(item: item, options: options),

@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/lang_keys.dart';
@@ -66,23 +66,23 @@ class TestChoiceQuestion extends StatelessWidget {
   }
 
   List<Widget> _booleanChoices(BuildContext context) => <Widget>[
-        Padding(
-          padding: EdgeInsets.only(bottom: (12).h(context)),
-          child: TestOptionTile(
-            label: LangKeys.quizTrue.tr(),
-            isSelected: answer.boolean == true,
-            isMultiSelect: false,
-            onTap: () => onSelect('true'),
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.only(bottom: (12).h(context)),
-          child: TestOptionTile(
-            label: LangKeys.quizFalse.tr(),
-            isSelected: answer.boolean == false,
-            isMultiSelect: false,
-            onTap: () => onSelect('false'),
-          ),
-        ),
-      ];
+    Padding(
+      padding: EdgeInsets.only(bottom: (12).h(context)),
+      child: TestOptionTile(
+        label: LangKeys.quizTrue.tr(),
+        isSelected: answer.boolean == true,
+        isMultiSelect: false,
+        onTap: () => onSelect('true'),
+      ),
+    ),
+    Padding(
+      padding: EdgeInsets.only(bottom: (12).h(context)),
+      child: TestOptionTile(
+        label: LangKeys.quizFalse.tr(),
+        isSelected: answer.boolean == false,
+        isMultiSelect: false,
+        onTap: () => onSelect('false'),
+      ),
+    ),
+  ];
 }

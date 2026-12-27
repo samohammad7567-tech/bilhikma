@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -108,7 +108,10 @@ class _TestAudioButtonState extends State<TestAudioButton> {
       iconSize: widget.dense ? 18 : null,
       padding: widget.dense ? EdgeInsets.zero : null,
       constraints: widget.dense
-          ? BoxConstraints.tightFor(width: (34).w(context), height: (34).h(context))
+          ? BoxConstraints.tightFor(
+              width: (34).w(context),
+              height: (34).h(context),
+            )
           : null,
       visualDensity: widget.dense ? VisualDensity.compact : null,
     );

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/ornamented_card.dart';
 import 'test_intro_card_row.dart';
@@ -14,7 +14,10 @@ class TestIntroCard extends StatelessWidget {
     return OrnamentedCard(
       leading: null,
       trailing: null,
-      padding: EdgeInsets.symmetric(horizontal: (12).w(context), vertical: (4).h(context)),
+      padding: EdgeInsets.symmetric(
+        horizontal: (12).w(context),
+        vertical: (4).h(context),
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[

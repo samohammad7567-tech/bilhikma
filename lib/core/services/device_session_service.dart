@@ -100,11 +100,13 @@ class DeviceSessionService {
   }
 
   static Future<void> clear() async {
-    CacheUtil.remove(key: tokenKey);
-    CacheUtil.remove(key: refreshTokenKey);
-    CurrentUser.clear();
     DioService.updateToken('');
 
+    await Future.wait<void>(<Future<void>>[
+      CacheUtil.remove(key: tokenKey),
+      CacheUtil.remove(key: refreshTokenKey),
+      CurrentUser.clear(),
+    ]);
     await ScreenCapturePolicy.clear();
 
     GalleryDataSource.clearCache();

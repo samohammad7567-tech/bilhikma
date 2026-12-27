@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../themes/app_theme.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
@@ -36,8 +36,16 @@ class LessonMetaItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        if (isIconTrailing) ...<Widget>[text, SizedBox(width: (6).w(context)), glyph],
-        if (!isIconTrailing) ...<Widget>[glyph, SizedBox(width: (6).w(context)), text],
+        if (isIconTrailing) ...<Widget>[
+          text,
+          SizedBox(width: (6).w(context)),
+          glyph,
+        ],
+        if (!isIconTrailing) ...<Widget>[
+          glyph,
+          SizedBox(width: (6).w(context)),
+          text,
+        ],
       ],
     );
   }

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../data/models/test_answer_model.dart';
 import '../../data/models/test_match_item_model.dart';
@@ -57,43 +57,43 @@ class TestMatchPairsQuestion extends StatelessWidget {
   }
 
   Widget _leftItems(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: question.leftItems
-            .map(
-              (TestMatchItemModel item) => Padding(
-                padding: EdgeInsets.only(bottom: (10).h(context)),
-                child: TestPairTile(
-                  text: item.text,
-                  imageUrl: item.imageUrl,
-                  audioUrl: item.audioUrl,
-                  isSelected: selectedPromptId == item.id,
-                  badge: leftBadge(question, answer, item.id),
-                  onTap: () => onPromptTap(item.id),
-                ),
-              ),
-            )
-            .toList(growable: false),
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: question.leftItems
+        .map(
+          (TestMatchItemModel item) => Padding(
+            padding: EdgeInsets.only(bottom: (10).h(context)),
+            child: TestPairTile(
+              text: item.text,
+              imageUrl: item.imageUrl,
+              audioUrl: item.audioUrl,
+              isSelected: selectedPromptId == item.id,
+              badge: leftBadge(question, answer, item.id),
+              onTap: () => onPromptTap(item.id),
+            ),
+          ),
+        )
+        .toList(growable: false),
+  );
 
   Widget _rightItems(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: orderedRights(question, matchOrder)
-            .map(
-              (TestMatchItemModel item) => Padding(
-                padding: EdgeInsets.only(bottom: (10).h(context)),
-                child: TestPairTile(
-                  text: item.text,
-                  imageUrl: item.imageUrl,
-                  audioUrl: item.audioUrl,
-                  isMuted: true,
-                  isSelected: false,
-                  badge: rightBadge(question, answer, item.id),
-                  onTap: () => onMatchTap(item.id),
-                ),
-              ),
-            )
-            .toList(growable: false),
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: orderedRights(question, matchOrder)
+        .map(
+          (TestMatchItemModel item) => Padding(
+            padding: EdgeInsets.only(bottom: (10).h(context)),
+            child: TestPairTile(
+              text: item.text,
+              imageUrl: item.imageUrl,
+              audioUrl: item.audioUrl,
+              isMuted: true,
+              isSelected: false,
+              badge: rightBadge(question, answer, item.id),
+              onTap: () => onMatchTap(item.id),
+            ),
+          ),
+        )
+        .toList(growable: false),
+  );
 }

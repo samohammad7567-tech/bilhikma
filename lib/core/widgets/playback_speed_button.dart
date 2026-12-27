@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../enums/playback_speed_enum.dart';
 import 'package:bilhikma/core/utils/screen_scale.dart';
@@ -36,11 +36,18 @@ class PlaybackSpeedButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: (8).w(context), vertical: (4).h(context)),
+          padding: EdgeInsets.symmetric(
+            horizontal: (8).w(context),
+            vertical: (4).h(context),
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(Icons.speed_rounded, size: (14).r(context), color: foreground),
+              Icon(
+                Icons.speed_rounded,
+                size: (14).r(context),
+                color: foreground,
+              ),
 
               SizedBox(width: (3).w(context)),
 

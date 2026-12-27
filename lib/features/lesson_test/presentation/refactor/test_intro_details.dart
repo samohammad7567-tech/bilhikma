@@ -41,8 +41,5 @@ String testIntroDateTime(BuildContext context, DateTime value) {
   final MaterialLocalizations localizations = MaterialLocalizations.of(context);
 
   return '${localizations.formatMediumDate(value)} '
-      '${localizations.formatTimeOfDay(
-        TimeOfDay.fromDateTime(value),
-        alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-      )}';
+      '${localizations.formatTimeOfDay(TimeOfDay.fromDateTime(value), alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context))}';
 }

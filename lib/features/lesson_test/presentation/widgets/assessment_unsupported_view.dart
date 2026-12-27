@@ -1,4 +1,4 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/lang_keys.dart';
@@ -15,11 +15,18 @@ class AssessmentUnsupportedView extends StatelessWidget {
 
     return Center(
       child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: (24).w(context), vertical: (48).h(context)),
+        padding: EdgeInsets.symmetric(
+          horizontal: (24).w(context),
+          vertical: (48).h(context),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(Icons.lock_outline, size: (44).r(context), color: colors.outline),
+            Icon(
+              Icons.lock_outline,
+              size: (44).r(context),
+              color: colors.outline,
+            ),
             SizedBox(height: (12).h(context)),
             Text(
               LangKeys.assessmentUnsupportedTitle.tr(),

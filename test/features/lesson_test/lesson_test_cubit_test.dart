@@ -34,12 +34,60 @@ void main() {
       expect(repo.startCalls, 0);
     });
 
+    test('loads a midterm without a lesson by its assessment id', () async {
+      final _FakeRepo repo = _FakeRepo(
+        quiz: const LessonTestModel(
+          id: 84,
+          title: 'Midterm',
+          type: AssessmentType.midterm,
+          questionCount: 4,
+          attemptsLeft: 1,
+        ),
+      );
+      final LessonTestCubit cubit = LessonTestCubit(
+        lessonId: 0,
+        initialQuizId: 84,
+        requireMatchingAssessment: true,
+        repo: repo,
+      );
+      addTearDown(cubit.close);
+
+      await _waitFor(() => cubit.state.isReady);
+
+      expect(repo.fetchQuizCalls, 0);
+      expect(repo.fetchAssessmentIds, <int>[84]);
+      expect(cubit.state.canStart, isTrue);
+    });
+
+    test('shows the server message when a start is refused', () async {
+      final _FakeRepo repo = _FakeRepo(
+        startError: const AppException(
+          LangKeys.quizUnavailable,
+          message: 'المذاكرة غير متاحة الآن',
+          statusCode: 403,
+        ),
+      );
+      final LessonTestCubit cubit = LessonTestCubit(
+        lessonId: 0,
+        initialQuizId: 10,
+        repo: repo,
+      );
+      addTearDown(cubit.close);
+
+      await _waitFor(() => cubit.state.isReady);
+      await cubit.startAttempt();
+      await _waitFor(() => !cubit.state.isStarting);
+
+      expect(repo.startCalls, 1);
+      expect(cubit.state.errorMessage, 'المذاكرة غير متاحة الآن');
+    });
+
     test('blocks an unsupported assessment type from starting', () async {
       final _FakeRepo repo = _FakeRepo(
         quiz: const LessonTestModel(
           id: 10,
-          title: 'Midterm',
-          type: AssessmentType.midterm,
+          title: 'Final exam',
+          type: AssessmentType.finalExam,
           questionCount: 2,
           attemptsLeft: 3,
         ),
@@ -941,8 +989,10 @@ class _FakeRepo extends LessonTestRepo {
   Map<String, Map<String, dynamic>>? submittedAnswers;
   Map<String, Map<String, dynamic>>? savedAnswersPayload;
 
-  @override
-  Future<LessonTestModel> fetchQuiz(int contentId) async =>
+  int fetchQuizCalls = 0;
+  final List<int> fetchAssessmentIds = <int>[];
+
+  LessonTestModel get _quiz =>
       quiz ??
       LessonTestModel(
         id: 10,
@@ -951,6 +1001,18 @@ class _FakeRepo extends LessonTestRepo {
         attemptsLeft: 3,
         timeLimitMinutes: 10,
       );
+
+  @override
+  Future<LessonTestModel> fetchQuiz(int contentId) async {
+    fetchQuizCalls++;
+    return _quiz;
+  }
+
+  @override
+  Future<LessonTestModel> fetchAssessment(int assessmentId) async {
+    fetchAssessmentIds.add(assessmentId);
+    return _quiz;
+  }
 
   @override
   Future<QuizAttemptModel> startAttempt(int quizId) async {
